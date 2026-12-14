@@ -35,6 +35,13 @@ def exercise(directory, width, height, mode, steps, live, born):
     run = json.loads(subprocess.check_output(['bin/weaver', 'run', project, '--revision', 'R0',
                                               '--target', 'reference', '--request', request, '--name', 'r']))
     assert run['transition_calls'] == steps
+    for recipe in ('direct', 'tables'):
+        scalar = json.loads(subprocess.check_output([
+            'bin/weaver', 'run', project, '--revision', 'R0', '--target', 'scalar',
+            '--recipe', recipe, '--request', request, '--name', recipe]))['manifest']
+        for key in ('frames', 'output', 'observations', 'trajectory'):
+            assert scalar[key] == run['manifest'][key], (recipe, key)
+        assert scalar['reference_frames_checked'] == steps + 1
     for t, ref in zip(range(steps + 1), run['manifest']['frames'], strict=True):
         expected = bytes((i % width, i // width) in live for i in range(width * height))
         assert ref['tick'] == t and (project / 'blobs' / ref['blob']).read_bytes() == expected
@@ -49,4 +56,4 @@ for w, h, m, n in [(7, 5, 1, 5), (31, 33, 2, 4), (127, 65, 3, 3)]:
 for case in cases:
     with tempfile.TemporaryDirectory() as tmp:
         exercise(Path(tmp), *case)
-print('PASS six complete trajectories including rectangular grids and birth on zero')
+print('PASS six complete trajectories on SBCL and both scalar recipes including rectangular grids and birth on zero')

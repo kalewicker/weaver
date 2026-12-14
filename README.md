@@ -14,7 +14,7 @@ At tick zero, the link between (0,2) and (4,2) disappears. A component search ve
 
 ## Try it
 
-Run from this checkout with SBCL and its bundled ASDF and SB-POSIX. Tested on macOS with SBCL 2.6.10 and Python 3.12.13. The test harness needs Python 3.10 or newer. SHA-256 uses CommonCrypto on macOS. The Linux path uses libcrypto.so and is unverified. No package downloads, model, compiler backend or network service are required.
+Run from this checkout with SBCL and its bundled ASDF and SB-POSIX. Tested on macOS with SBCL 2.6.10 and Python 3.12.13. The test harness needs Python 3.10 or newer. SHA-256 uses CommonCrypto on macOS. The Linux path uses libcrypto.so and is unverified. For the scalar target and full tests, put a C++20 compiler named `c++` on PATH. Linux also needs OpenSSL development headers and libcrypto. Reference runs and offline analysis need only SBCL on macOS.
 
 ```sh
 bin/test
@@ -24,9 +24,33 @@ bin/weaver compare demo original revised --first-difference
 bin/weaver explain demo revised --tick 0
 ```
 
-[The journey](tests/journey.sh) lists all commands and arguments. Every invocation starts a new process and emits JSON. Errors return a nonzero status with an error code and detail. Only run and verify load simulation code. Set WEAVER_OFFLINE=1 to disable those commands as well. The E00 suite runs its own fixtures independently of the selected project.
+[The journey](tests/journey.sh) lists all commands and arguments. Every invocation starts a new process and emits JSON. Errors return a nonzero status with an error code and detail. Only run, resume, build and verify load simulation code. Set WEAVER_OFFLINE=1 to disable those commands as well. The E00 suite runs its own fixtures independently of the selected project.
 
 Use [the example world](examples/seam/world.json), [request](examples/seam/request.json) and [patch](examples/seam/open-survey-x.json) as templates. The [operator definitions](domains/grid/README.md) describe the grid semantics. Observations cover exactly the requested retained ticks. An absent referenced frame fails with MISSING_FRAME. There is no automatic replay. Inspect the reported tick labels when using sparse retention.
+
+## M3 · Disposable scalar target
+
+Starting with the demo above, use fresh names for each new run and fresh directories for each transfer.
+
+```sh
+bin/weaver build demo --revision R0 --target scalar --recipe direct
+bin/weaver run demo --revision R0 --request examples/seam/request.json --target scalar --name compiled
+bin/weaver export demo --to portable
+bin/weaver import restored --from portable
+bin/weaver compare restored original revised
+bin/weaver resume restored --run compiled --tick 2 --steps 38 --target scalar --recipe tables --name continued
+bin/weaver verify restored --suite E02
+bin/weaver verify restored --suite scalar-corpus
+```
+
+- **Build and run.** The emitter specializes the synchronous step for one board, motion boundary and rule. The default `direct` recipe computes coordinates in the loop. The `tables` recipe emits precomputed axis lookups. Both use an 18-entry transition table and two buffers. The generated source, executable and build metadata are disposable files under `cache/<build-key>/`. A build alone makes no correctness claim.
+- **Check.** Every ordinary scalar run checks every cell at every tick against an SBCL trace before publishing, including unretained ticks. This costs an additional reference run. The CLI's `transition_calls` counts SBCL transitions. Worker steps are recorded separately in the run manifest. Worker microseconds include frame writes and hashing. These runs do not establish a speedup.
+- **Resume.** A retained tick is the input state. Resume defaults to the source revision. An optional `--revision` must match the source dynamics. A new run records the parent run ID, initial tick and absolute snapshot labels. Its embedded request uses relative offsets. All resumed frames are retained through the new endpoint, which must be at most tick 128.
+- **Transfer.** Export traverses the current head, history, tags, runs, proposals, checks and pins. It excludes caches, workers, temporary files and unreferenced objects. Import verifies the file hashes, version locks and reachable records, stages a sibling directory, rechecks the copy and renames it into place. The destination must not exist. Use trusted projects and bundles. Hashes do not establish authorship.
+- **E02.** With at least one saved run, Weaver exports and imports into a separate clean directory per recipe. It replays every saved request, compares all generated states to SBCL, checks retained bytes and final digests against history, and resolves existing pins. A separate 40-step test on the head world checks both reference-to-scalar and scalar-to-reference continuation at tick 17. The source project stays unchanged. The JSON result includes the bundle ID, build, source and artifact hashes, comparison scope and pin count.
+- **Scalar corpus.** Eight batches cover all 512 inputs under four boundaries for each recipe. These are one-step transition checks. E00 continues to check observer composition. Threaded CPU, Metal and performance comparisons remain open.
+
+See the [worker protocol](targets/cpp/README.md) and [M3 integration tests](tests/m3.py). M4 is the workbench and bounded observation expressions.
 
 ## Revision and evidence model
 
@@ -57,4 +81,4 @@ The offline edit passed for the fixed grid profile. The separate role closures w
 | Publication | [Process tests](tests/integration.py) cover stale bases, disguised dynamics edits, missing and damaged blobs, commit revalidation and four interruptions around object and head renames. Power-loss durability has not been tested. |
 | Offline CLI | [Clean reader](tests/offline.py) omits the transition and run sources. Both pins resolve after undo with three frame references, two blobs, zero transition calls and zero backend builds. |
 
-The first slice has no emitter, general expression language, workbench, model integration or abstraction discovery. Backend build counts are zero because there is no build capability. Preview rechecks saved reports and population directly, so this demonstrates preservation, without establishing a performance advantage. The current CLI returns failed evaluations as diagnostics and retains drafts. It does not yet maintain a durable failure ledger or support migration, replay, branch merging or garbage collection.
+The offline reader has no build capability. Preview rechecks saved reports and population directly, so this demonstrates preservation, without establishing a performance advantage. The current CLI returns failed evaluations as diagnostics and retains drafts. It does not yet maintain a durable failure ledger or support migration, branch merging or garbage collection.

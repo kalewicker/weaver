@@ -11,3 +11,4 @@ XDG_CACHE_HOME="$PWD/.cache" sbcl --script tests/unit.lisp
 python3 tests/integration.py
 python3 tests/offline.py
 python3 tests/trajectories.py
+python3 tests/m3.py
