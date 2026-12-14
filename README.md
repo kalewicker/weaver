@@ -1,0 +1,60 @@
+# Weaver
+
+Weaver is an experimental Common Lisp environment for changing the meaning of a measurement while keeping the original simulation and its evidence available.
+
+The first example is a Life oscillator straddling a wrapping board. A survey originally treats the left and right ends of each row as neighbors. Change the survey to stop crossing that seam and the very same three frames tell two different stories.
+
+| Tick | Live cells | Original colonies | Revised colonies |
+| --- | ---: | ---: | ---: |
+| 0 | 3 | 1 | 2 |
+| 1 | 3 | 1 | 1 |
+| 2 | 3 | 1 | 2 |
+
+At tick zero, the link between (0,2) and (4,2) disappears. A component search verifies there is no remaining path between them. Applying the change to the motion boundary would instead kill the oscillator on its first step.
+
+## Try it
+
+Run from this checkout with SBCL and its bundled ASDF and SB-POSIX. Tested on macOS with SBCL 2.6.10 and Python 3.12.13. The test harness needs Python 3.10 or newer. SHA-256 uses CommonCrypto on macOS. The Linux path uses libcrypto.so and is unverified. No package downloads, model, compiler backend or network service are required.
+
+```sh
+bin/test
+# Use a fresh demo directory. The script restores R0 after publishing R1.
+sh -e tests/journey.sh
+bin/weaver compare demo original revised --first-difference
+bin/weaver explain demo revised --tick 0
+```
+
+[The journey](tests/journey.sh) lists all commands and arguments. Every invocation starts a new process and emits JSON. Errors return a nonzero status with an error code and detail. Only run and verify load simulation code. Set WEAVER_OFFLINE=1 to disable those commands as well. The E00 suite runs its own fixtures independently of the selected project.
+
+Use [the example world](examples/seam/world.json), [request](examples/seam/request.json) and [patch](examples/seam/open-survey-x.json) as templates. The [operator definitions](domains/grid/README.md) describe the grid semantics. Observations cover exactly the requested retained ticks. An absent referenced frame fails with MISSING_FRAME. There is no automatic replay. Inspect the reported tick labels when using sparse retention.
+
+## Revision and evidence model
+
+- The initial profile fixes seven node IDs and typed roles. Motion and survey boundaries have distinct IDs. Only edge-axis set-field patches are supported, and policy rejects any change to dynamics or population even when the patch omits preservation clauses.
+- A proposal resolves its base tag to a revision. Preview requires an actual count difference on the selected run. Commit checks the expected head, recomputes the candidate and verdict under the writer lock, and compares the evidence digest. Restore selects an existing revision. Tags, runs and report pins survive.
+- A run stores one unsigned byte per cell in row-major order. The initial state is tick zero. A report records its data revision, interpretation revision, run, observer analysis key, frame references and values. Comparison requires aligned runs and queries. Explain compares a pin against the run's data revision.
+- Projects are trusted local directories. A single locked writer stages and syncs immutable objects before publishing refs/main.json by rename. The index holds the head and all named references. Failed writes can leave unreachable objects or temporary files. Hashes check integrity against the index. They do not authenticate the index.
+
+### Encoding vector
+
+The hash input is decimal ASCII tag length, a colon, ASCII tag, decimal payload byte length, a colon, then the payload. Tags are the storage directory names for persisted objects. JSON uses compact UTF-8, sorted keys, minimal integers, lowercase four-digit Unicode escapes for controls, and backslash escapes for quotes and backslashes. Nodes sort by ID and live coordinates by row then column. Frame blobs use raw bytes.
+
+```python
+from hashlib import sha256
+frame = bytes((19456 >> i) & 1 for i in range(25))
+assert sha256(b'5:blobs25:' + frame).hexdigest() == '8ba7d368060dc8fc955fe517a5e34102ac616cff7e4a3d11fda86a4a262a83d2'
+```
+
+## M2 design review
+
+The offline edit passed for the fixed grid profile. The separate role closures were sufficient to distinguish a survey edit from an intervention. The next milestone is M3, a disposable scalar C++20 target with export, clean rebuild, full-state comparison and continuation.
+
+| Check | Evidence and scope |
+| --- | --- |
+| E00 | [Frozen oracle](evaluator/grid-3x3.bin) and [independent generator](evaluator/reference.py). All 2,048 rows and 8,192 crossed motion/survey checks passed. The crossed checks reuse the same inputs. |
+| Trajectories | [Six complete-state comparisons](tests/trajectories.py) include birth on zero and rectangles through 127 × 65. |
+| Observer edits | [Thirty reversals](tests/unit.lisp) checked against fresh graphs and known counts. This covers the observer subset of E03. |
+| Publication | [Process tests](tests/integration.py) cover stale bases, disguised dynamics edits, missing and damaged blobs, commit revalidation and four interruptions around object and head renames. Power-loss durability has not been tested. |
+| Offline CLI | [Clean reader](tests/offline.py) omits the transition and run sources. Both pins resolve after undo with three frame references, two blobs, zero transition calls and zero backend builds. |
+
+The first slice has no emitter, general expression language, workbench, model integration or abstraction discovery. Backend build counts are zero because there is no build capability. Preview rechecks saved reports and population directly, so this demonstrates preservation, without establishing a performance advantage. The current CLI returns failed evaluations as diagnostics and retains drafts. It does not yet maintain a durable failure ledger or support migration, replay, branch merging or garbage collection.

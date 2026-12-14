@@ -9,3 +9,5 @@ assert len(b)==6144 and hashlib.sha256(b).hexdigest()=='c0c2eac6c289a928a6818105
 PY
 XDG_CACHE_HOME="$PWD/.cache" sbcl --script tests/unit.lisp
 python3 tests/integration.py
+python3 tests/offline.py
+python3 tests/trajectories.py

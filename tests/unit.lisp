@@ -25,3 +25,51 @@
     (assert (not (equal (closure-key w "colonies") (closure-key after "colonies")))))
   (setf (gethash "id" (aref (field patch "ops") 0)) "motion-edge")
   (rejects "PRESERVATION_FAILED" (lambda () (apply-patch w patch))))
+
+;; Reordering nodes has no semantic effect. Reject ambiguous and malformed input.
+(let* ((doc (fixture)) (original (json (world-document (check-graph doc)))))
+  (setf (gethash "nodes" doc) (reverse (field doc "nodes")))
+  (assert (equal original (json (world-document (check-graph doc))))))
+(dolist (case '(("board" "width" 257 "INVALID_SIZE")
+                ("board" "height" "5" "INVALID_SIZE")
+                ("board" "extra" 1 "INVALID_SPEC")
+                ("step" "op" "bs-step/2" "UNSUPPORTED_OPERATOR")
+                ("life" "born" #(3 3) "INVALID_RULE")))
+  (destructuring-bind (id key value code) case
+    (let ((w (check-graph (fixture))))
+      (setf (gethash key (node w id)) value)
+      (rejects code (lambda () (check-graph (world-document w)))))))
+(let* ((req (read-json "examples/seam/request.json")) (input (field req "input")))
+  (setf (gethash "cells" input) #(#(0 0) #(0 0)))
+  (rejects "DUPLICATE_COORDINATE" (lambda () (check-request (check-graph (fixture)) req))))
+
+;; Thirty observer reversals. Compare each preview to a fresh graph and
+;; independently specified counts, and recheck the initial pin after every edit.
+(let ((dir (namestring (merge-pathnames (format nil ".cache/~a/" (unique-id)) (truename "./"))))
+      (*transition-calls* 0))
+  (project-call dir t (lambda () (publish (check-graph (fixture)) "R0" "" "" "init")))
+  (project-call dir nil
+    (lambda ()
+      (run-reference (head) (read-json "examples/seam/request.json") "run")
+      (bind-name "pins" "original" (store "evidence" (report (head) (lookup "runs" "run") "colonies")))))
+  (loop for i from 1 to 30 for tag = (format nil "R~d" i) for open = (oddp i) do
+    (project-call dir nil
+      (lambda ()
+        (let* ((patch (read-json "examples/seam/open-survey-x.json"))
+               (op (aref (field patch "ops") 0)))
+          (setf (gethash "base" patch) (head))
+          (unless open (rotatef (gethash "value" op) (gethash "expect" op)))
+          (propose patch tag)
+          (let ((check (preview tag "run")))
+            (assert (equalp (if open #(2 1 2) #(1 1 1))
+                            (field (field check "comparison") "new_counts"))))
+          (commit-draft tag (head) tag))))
+    (project-call dir nil
+      (lambda ()
+        (let ((fresh (check-graph (fixture))))
+          (when open (mode! fresh "survey-edge" 2))
+          (assert (equal (json (world-document fresh)) (json (world-document (load-revision (head))))))
+          (assert (equalp #(1 1 1) (field (pinned "original") "values")))))))
+  (assert (= *transition-calls* 2))
+  (uiop:delete-directory-tree (pathname dir) :validate t)
+  (write-line "PASS 30 observer reversals with fresh graph checks"))
