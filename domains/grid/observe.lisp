@@ -26,3 +26,26 @@
   (cond ((equal query "colonies") (components w frame))
         ((equal query "population") (count 1 frame))
         (t (fail "UNRESOLVED_MEANING" "Unknown query ~a" query))))
+
+(defun coordinate (w i) (vector (mod i (world-width w)) (floor i (world-width w))))
+(defun split-edge (connected split frame)
+  ;; A missing adjacency alone does not prove disconnection. Check reachability
+  ;; under the entire revised edge set, including paths around the other axis.
+  (let ((edge (edge-for connected "colonies"))
+        (labels (nth-value 1 (components split frame))))
+    (dotimes (i (length frame))
+      (when (aref labels i)
+        (dolist (j (adjacent connected edge i))
+          (when (and (< i j) (aref labels j) (/= (aref labels i) (aref labels j)))
+            (return-from split-edge (vector (coordinate connected i) (coordinate connected j)))))))))
+(defun witness (old new frame result)
+  (let ((removed (split-edge old new frame)) (added (split-edge new old frame)))
+    (when removed
+      (setf (gethash "removed_connection" result) removed
+            (gethash "explanation" result)
+            "The endpoints were adjacent. They belong to separate components under the revised survey, so no live path reconnects them."))
+    (when added
+      (setf (gethash "added_connection" result) added
+            (gethash "join_explanation" result)
+            "The new link joins endpoints in different original components."))
+    result))
