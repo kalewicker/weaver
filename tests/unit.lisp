@@ -17,3 +17,4 @@
   (setf (gethash "edge" (field (node w "step") "roles")) "survey-edge")
   (rejects "ROLE_MISMATCH" (lambda () (check-graph (world-document w)))))
 (write-line (json (e00 (truename "./"))))
+(load "tests/storage.lisp")

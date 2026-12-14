@@ -1,0 +1,12 @@
+(in-package :weaver)
+(let ((dir (namestring (merge-pathnames (format nil ".cache/~a/" (unique-id)) (truename "./")))))
+  (project-call dir t (lambda () (publish (check-graph (fixture)) "R0" "" "" "init")))
+  (project-call dir nil (lambda () (run-reference (head) (read-json "examples/seam/request.json") "run")))
+  (let ((*transition-calls* 0))
+    (project-call dir nil
+      (lambda ()
+        (let ((frames (field (fetch "runs" (lookup "runs" "run")) "frames")))
+          (assert (equal '(19456 33824 19456)
+                         (map 'list (lambda (r) (mask (fetch "blobs" (field r "blob")))) frames))))))
+    (assert (zerop *transition-calls*)))
+  (uiop:delete-directory-tree (pathname dir) :validate t))
