@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "base": "R0",
+  "intent": "Count colonies without crossing the horizontal seam",
+  "ops": [
+    {"op":"set-field","id":"survey-edge","field":"x",
+     "expect":"wrap","value":"open"}
+  ],
+  "preserve":["dynamics","input","population","prior-reports"],
+  "assumptions":[]
+}

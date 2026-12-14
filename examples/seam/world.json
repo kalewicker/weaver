@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "domain": "binary-grid/1",
+  "nodes": [
+    {"id":"board","kind":"board","width":5,"height":5},
+    {"id":"motion-edge","kind":"edge","x":"wrap","y":"wrap"},
+    {"id":"survey-edge","kind":"edge","x":"wrap","y":"wrap"},
+    {"id":"life","kind":"rule","born":[3],"survive":[2,3]},
+    {"id":"step","kind":"transform","op":"bs-step/1",
+     "roles":{"space":"board","edge":"motion-edge","rule":"life"}},
+    {"id":"colonies","kind":"observe","op":"components4/1",
+     "roles":{"space":"board","edge":"survey-edge"}},
+    {"id":"population","kind":"observe","op":"live-count/1",
+     "roles":{"space":"board"}}
+  ],
+  "roots":{"transition":"step","observations":["colonies","population"]}
+}

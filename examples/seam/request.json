@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "input":{"encoding":"live-xy/1","cells":[[0,2],[1,2],[4,2]]},
+  "steps":2,
+  "retain_ticks":[0,1,2],
+  "observe":["colonies","population"]
+}

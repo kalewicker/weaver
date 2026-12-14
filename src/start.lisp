@@ -1,0 +1,8 @@
+(require :asdf)
+(require :sb-posix)
+(defparameter *root* (truename (merge-pathnames "../" (uiop:pathname-directory-pathname *load-truename*))))
+(load (merge-pathnames "src/core.lisp" *root*))
+(handler-case (weaver::main (cdr sb-ext:*posix-argv*))
+  (weaver::diagnostic (e)
+    (format t "{\"error\":~s}~%" (weaver::code e))
+    (sb-ext:exit :code 1)))
