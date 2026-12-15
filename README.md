@@ -98,6 +98,8 @@ The default parser accepts a bounded vocabulary, including `open survey x`, `wra
 
 The [M6 pilot](experiments/m6/README.md) found **zero correct clear edits in 36 live attempts**. The host prevented wrong-scope actions. The live adapter remains experimental.
 
+The [M6b model comparison](experiments/m6b/README.md) raised clear hits from 0/36 to 18/36 with Qwen2.5 3B under the original prompt. It still proposed edits on 46/72 requests that required clarification or refusal. The default remains the bounded grammar.
+
 ## M5 · Threaded CPU and Metal
 
 The [M5 study](experiments/m5/README.md) records the hardware checks, full and sparse worker costs, cold probes and limits. All 12 ordered snapshot transfers passed on the tested M1 Pro. Four CPU participants performed well on the largest short jobs. Metal setup dominated this eight-step workload. Weaver leaves the target choice explicit.
