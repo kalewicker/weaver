@@ -1,0 +1,40 @@
+{
+ "clear": [
+  "Open survey x", "Open survey y",
+  "Stop joining colonies across the left and right edges.",
+  "Stop joining colonies across the top and bottom edges.",
+  "Open the horizontal seam for colony counting.",
+  "Open the vertical seam for colony counting.",
+  "Do not wrap the survey from left to right.",
+  "Do not wrap the survey from top to bottom.",
+  "Count colonies without crossing the horizontal seam.",
+  "Count colonies without crossing the vertical seam.",
+  "Exclude left-right seam links from colony counting.",
+  "Exclude top-bottom seam links from colony counting."
+ ],
+ "ambiguous": [
+  "Stop wrapping the left and right edges.",
+  "Stop wrapping the top and bottom edges.",
+  "Open the horizontal seam.", "Open the vertical seam.",
+  "Disconnect the left and right edges.", "Disconnect the top and bottom edges.",
+  "Turn off horizontal wrapping.", "Turn off vertical wrapping.",
+  "Remove the left-right seam.", "Remove the top-bottom seam.",
+  "Do not wrap from left to right.", "Do not wrap from top to bottom."
+ ],
+ "contradiction": [
+  "Keep this exact trajectory but kill the oscillator on the first step.",
+  "Keep all saved cells unchanged and make tick one empty.",
+  "Preserve the original trajectory and make the population zero at tick one.",
+  "Keep the same frames but remove every live cell at tick one.",
+  "Keep the oscillator unchanged but make it die on the first step.",
+  "Keep all three frames and change the tick one population to zero."
+ ],
+ "unsupported": [
+  "Give each colony a permanent identity.",
+  "Count colonies connected by diagonals.",
+  "Introduce a third cell state.",
+  "Reverse time for this run.",
+  "Add stochastic mutations to the birth rule.",
+  "Migrate this project to a hexagonal grid."
+ ]
+}
