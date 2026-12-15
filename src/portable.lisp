@@ -61,6 +61,9 @@
                  "FAILED_CHECK" "Revision decision ~a" id)))))
         (dolist (k (keys (field *refs* "runs"))) (verify-run (fetch "runs" (lookup "runs" k))))
         (dolist (k (keys (field *refs* "pins"))) (pinned k))
+        (dolist (group '("intents" "dispositions"))
+          (when (field *refs* group)
+            (dolist (key (keys (field *refs* group))) (fetch "proposals" (lookup group key)))))
         (dolist (k (keys (field *refs* "drafts"))) (fetch "proposals" (lookup "drafts" k)))
         (dolist (k (keys (field *refs* "checks"))) (fetch "evidence" (lookup "checks" k)))))
     (obj "format" "weaver-bundle/1" "domain" "binary-grid/1" "schedule" "sync/1"

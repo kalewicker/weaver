@@ -82,6 +82,8 @@ class Handler(BaseHTTPRequestHandler):
         command = [ROOT / 'bin/weaver', 'workbench', self.server.project]
         if obj.get('action') == 'run':
             command.append('--with-run')
+        elif obj.get('action') == 'investigate':
+            command.append('--with-witness')
         try:
             with active:
                 p = subprocess.run(command, input=raw, capture_output=True, timeout=30)

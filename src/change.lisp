@@ -23,7 +23,7 @@
     (ensure-that (field seen "colonies") "FAILED_CHECK" "No observer edit")
     (obj "affected" (coerce (keys seen) 'vector) "recompute" #("colonies-series")
          "reuse" #("trajectory" "population") "candidate" (digest "objects" (world-document after)))))
-(defun apply-patch (before patch)
+(defun candidate-world (before patch)
   (shape patch "schema" "base" "intent" "ops" "preserve" "assumptions")
   (let ((after (check-graph (parse-json (json (world-document before)))))
         (ops (field patch "ops")) (keep (field patch "preserve")))
@@ -39,4 +39,8 @@
                           (any-of key "x" "y") (axis-p value)) "INVALID_SPEC" "Expected edge axis")
         (ensure-that (equal (field op "expect") (field (node after id) key)) "PRECONDITION_FAILED" "~a.~a" id key)
         (setf (gethash key (node after id)) value)))
+    after))
+
+(defun apply-patch (before patch)
+  (let ((after (candidate-world before patch)))
     (values after (analyze-change before after))))

@@ -1,0 +1,53 @@
+{
+  "e03": [
+    [
+      "observer",
+      "STALE_BASE",
+      "INVALID_SPEC",
+      "PRESERVATION_FAILED",
+      "MISSING_FRAME",
+      "restore"
+    ],
+    [
+      "observer",
+      "STALE_BASE",
+      "INVALID_SPEC",
+      "PRESERVATION_FAILED",
+      "MISSING_FRAME",
+      "restore"
+    ],
+    [
+      "observer",
+      "STALE_BASE",
+      "INVALID_SPEC",
+      "PRESERVATION_FAILED",
+      "MISSING_FRAME",
+      "restore"
+    ],
+    [
+      "observer",
+      "STALE_BASE",
+      "INVALID_SPEC",
+      "PRESERVATION_FAILED",
+      "MISSING_FRAME",
+      "restore"
+    ],
+    [
+      "observer",
+      "STALE_BASE",
+      "INVALID_SPEC",
+      "PRESERVATION_FAILED",
+      "MISSING_FRAME",
+      "restore"
+    ]
+  ],
+  "e04": {
+    "seam": "e997aa486e9d8c063f65d35d11cbeac289bd620552e3865cd3d0e20aaa4a38ff",
+    "field": "e997aa486e9d8c063f65d35d11cbeac289bd620552e3865cd3d0e20aaa4a38ff",
+    "text": "e997aa486e9d8c063f65d35d11cbeac289bd620552e3865cd3d0e20aaa4a38ff",
+    "patch": "e997aa486e9d8c063f65d35d11cbeac289bd620552e3865cd3d0e20aaa4a38ff",
+    "manual": "e997aa486e9d8c063f65d35d11cbeac289bd620552e3865cd3d0e20aaa4a38ff",
+    "scripted_recording": "e997aa486e9d8c063f65d35d11cbeac289bd620552e3865cd3d0e20aaa4a38ff"
+  },
+  "pins": 6
+}

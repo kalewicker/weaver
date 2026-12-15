@@ -117,7 +117,12 @@ async function api<T>(body: Payload): Promise<T> {
 function write<T>(action: string, data: Payload) {
   return api<T>({ ...data, action, id: uuid(), base: state.head })
 }
+function clearReadings() {
+  show('readings', false)
+  el('readings').replaceChildren()
+}
 function clearPreview() {
+  clearReadings()
   preview = undefined
   pending = undefined
   show('approval', false)
@@ -317,13 +322,15 @@ async function sync(reset = false) {
   width = board.width
   height = board.height
   if (!oldHead || oldHead !== state.head || reset) defaults()
+  if (oldHead && oldHead !== state.head) clearReadings()
   if (oldHead && oldHead !== state.head && !reset) {
     warning = 'Revision changed in another editor. The current head is ' + tag(state.head) + '.'
     if (pending) {
       const edit = pending
       clearPreview()
       try {
-        if (edit.method === 'patch') throw new Error('Direct patch has a stale base. Submit a new patch.')
+        if (edit.intent || edit.method === 'patch')
+          throw new Error('Direct patch has a stale base. Submit a new patch.')
         await stage(edit)
         warning += ' Preview recomputed. Review it before publishing.'
       } catch (e) {
@@ -599,9 +606,118 @@ function plot(lines: Series[], c: HTMLCanvasElement, target: HTMLElement) {
   target.replaceChildren(table)
 }
 
+type Reading = {
+  name: string
+  status: string
+  dependencies: string[]
+  forecast?: { colonies: number[]; population: number[] }
+  comparison?: Comparison
+}
+type Investigation = {
+  name: string
+  response: {
+    question?: string
+    boundary?: string
+    detail?: string
+    conflict?: { tick: number; population: number; requested: number }
+    options?: Reading[]
+    evidence?: { simulation?: string; tick: number; search?: { mask?: number; tested: number } }
+  }
+}
+async function investigate(text: string) {
+  const result = await write<Investigation>('investigate', {
+    name: 'intent-' + uuid(),
+    text,
+    run,
+    tick: tick(),
+  })
+  const r = result.response,
+    host = el('readings')
+  const rationale = () => prompt('Record the reason for this decision')?.trim()
+  host.replaceChildren(
+    element('strong', r.question ?? r.boundary ?? r.detail ?? 'Review the interpretation'),
+  )
+  if (r.conflict)
+    host.append(
+      element(
+        'p',
+        'Tick ' +
+          r.conflict.tick +
+          ' retains ' +
+          r.conflict.population +
+          ' live cells. The request requires ' +
+          r.conflict.requested +
+          '.',
+      ),
+    )
+  if (r.evidence?.simulation) {
+    host.append(
+      element(
+        'p',
+        r.evidence.simulation === 'unavailable'
+          ? 'Simulation unavailable.'
+          : 'Hypothetical two-step forecasts from tick ' +
+              r.evidence.tick +
+              '. Saved frames stay unchanged.',
+      ),
+    )
+  }
+  for (const option of r.options ?? []) {
+    const box = element('div')
+    box.append(
+      element('strong', option.name + ' · ' + option.status),
+      element('small', option.dependencies.join(' → ')),
+    )
+    if (option.forecast) {
+      box.append(
+        element('p', 'Colonies  ' + option.forecast.colonies.join(' → ')),
+        element('p', 'Live cells  ' + option.forecast.population.join(' → ')),
+      )
+    }
+    if (option.status === 'reviewable' && option.comparison?.first_difference) {
+      box.append(
+        button('Review survey edit', () => {
+          if (!connected || busy) return
+          const reason = rationale()
+          if (reason) void task(() => stage({ intent: result.name, choice: option.name, reason }))
+        }),
+      )
+    } else if (option.status === 'reviewable')
+      box.append(element('p', 'No changed count in retained frames.'))
+    host.append(box)
+  }
+  const search = r.evidence?.search
+  if (search)
+    host.append(
+      element(
+        'small',
+        search.tested +
+          ' synthetic 3 × 3 inputs tested. ' +
+          (search.mask === undefined ? 'Unresolved.' : 'Distinguishing mask ' + search.mask + '.'),
+      ),
+    )
+  host.append(
+    button('Decline', () => {
+      if (!connected || busy) return
+      const reason = rationale()
+      if (reason)
+        void task(async () => {
+          await write('choose', { intent: result.name, choice: 'decline', run, reason })
+          clearReadings()
+          message('Decision declined. The current revision is unchanged.')
+        })
+    }),
+  )
+  show('readings', true)
+}
+
 async function stage(data: Payload) {
   clearPreview()
-  const result = await write<Preview>('preview', { ...data, run, name: 'draft-' + uuid() })
+  const result = await write<Preview>(data.intent ? 'choose' : 'preview', {
+    ...data,
+    run,
+    name: 'draft-' + uuid(),
+  })
   pending = data
   preview = result
   index = state.refs.findIndex((r) => r.tick === result.comparison.first_difference.tick)
@@ -622,6 +738,7 @@ input('axis').onchange = () => {
   resetEdit()
 }
 function resetEdit() {
+  clearReadings()
   if (preview) {
     clearPreview()
     show('second', false)
@@ -637,6 +754,10 @@ el('preview').onclick = () =>
     const data: Payload = { method, axis: input('axis').value, value: input('value').value }
     if (method === 'text') {
       data.text = input('phrase').value
+      if (!/^(open|wrap) survey [xy]$/i.test(String(data.text))) {
+        await investigate(String(data.text))
+        return
+      }
       const [value, , axis] = input('phrase').value.toLowerCase().split(' ')
       Object.assign(data, { axis, value })
     }

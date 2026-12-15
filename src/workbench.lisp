@@ -57,6 +57,16 @@
   (flet ((arg (k) (field req k)))
     (let ((run (arg "run")) (name (arg "name")))
       (cond
+        ((equal action "investigate")
+         (investigate name (arg "text") run :tick (arg "tick")))
+        ((equal action "choose")
+         (let ((record (decision-record (arg "intent"))))
+           (ensure-that (equal (lookup "runs" run) (field record "run")) "UNALIGNED" "Different run")
+           (let ((decision (decide (arg "intent") (arg "choice") name (arg "reason"))))
+             (if (equal (arg "choice") "decline") decision
+                 (let ((check (preview name run)))
+                   (setf (gethash "draft" check) name)
+                   check)))))
         ((equal action "preview")
          (let* ((method (arg "method"))
                 (patch (cond ((equal method "patch") (arg "patch"))

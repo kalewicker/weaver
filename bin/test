@@ -14,3 +14,4 @@ python3 tests/trajectories.py
 python3 tests/m3.py
 python3 tests/m4.py
 python3 tests/m5.py
+python3 tests/m6.py

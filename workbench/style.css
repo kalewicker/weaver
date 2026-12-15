@@ -550,3 +550,28 @@ header button {
     align-self: start;
   }
 }
+#readings {
+  margin: 14px 0;
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+#readings > div {
+  background: white;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+#readings small {
+  display: block;
+  margin-block: 6px;
+}
+#readings p {
+  font-size: 13px;
+  margin: 4px 0;
+}
+#readings button {
+  margin-top: 8px;
+}

@@ -24,7 +24,7 @@ bin/weaver compare demo original revised --first-difference
 bin/weaver explain demo revised --tick 0
 ```
 
-[The journey](tests/journey.sh) lists all commands and arguments. Every invocation starts a new process and emits JSON. Errors return a nonzero status with an error code and detail. The workbench starts the simulator only for an explicit run request. Set WEAVER_OFFLINE=1 to disable those commands as well. The E00 suite runs its own fixtures independently of the selected project.
+[The journey](tests/journey.sh) lists all commands and arguments. Every invocation starts a new process and emits JSON. Errors return a nonzero status with an error code and detail. The workbench uses simulation for explicit runs and labeled hypothetical physical comparisons. Set WEAVER_OFFLINE=1 to disable those commands as well. The E00 suite runs its own fixtures independently of the selected project.
 
 Use [the example world](examples/seam/world.json), [request](examples/seam/request.json) and [patch](examples/seam/open-survey-x.json) as templates. The [operator definitions](domains/grid/README.md) describe the grid semantics. Observations cover exactly the requested retained ticks. An absent referenced frame fails with MISSING_FRAME. There is no automatic replay. Inspect the reported tick labels when using sparse retention.
 
@@ -72,6 +72,31 @@ bin/weaver verify restored --suite scalar-corpus
 - **Scalar corpus.** Eight batches cover all 512 inputs under four boundaries for each recipe. These are one-step transition checks. E00 continues to check observer composition. M5 extends these checks to threaded CPU and Metal.
 
 See the [worker protocol](targets/cpp/README.md) and [M3 integration tests](tests/m3.py). M4 is the workbench and bounded observation expressions.
+
+## M6 · Ask which meaning changes
+
+With the original seam run at R0, try **Text** in the workbench and enter “Stop wrapping the left and right edges.” The command line uses the same comparison. Use a new name for each investigation and draft.
+
+```sh
+bin/weaver propose demo --run run-01 --tick 0 --name edges --text "Stop wrapping the left and right edges."
+bin/weaver alternatives demo --name edges
+bin/weaver alternatives demo --name edges --choose survey --draft count-only --reason "Keep all saved cells"
+bin/weaver preview demo --draft count-only --run run-01 --no-replay --no-build
+# Only after reviewing the candidate
+bin/weaver commit demo --draft count-only --expect R0 --tag SurveyOnly
+```
+
+| Interpretation | Colonies at tick 0 | Live cells at tick 1 | Available action |
+| --- | ---: | ---: | --- |
+| Survey only | 2 | 3 | Stage for review |
+| Motion only | 1 | 0 | Hypothetical |
+| Both | 2 | 0 | Hypothetical |
+
+The host computes two-step reference forecasts from the selected retained tick. It never replaces the trajectory. It compares the original and proposed worlds and reports first differing counts or frame hashes. When the selected frame leaves pairs tied, it searches 3 × 3 masks by population and then mask order. A synthetic distinction is scoped to that tiny board. A search that exhausts all 512 masks leaves the question open. Offline mode skips physical forecasts. Publication still requires a fresh survey-only preview and a base check. Use `--choose decline --reason "…"` to close an investigation without staging.
+
+The default parser accepts a bounded vocabulary, including `open survey x`, `wrap survey y` and the [pilot phrases](experiments/m6/e05.json). Unknown requests ask for clarification. The manual `--patch` path remains available. A text investigation can use `--recorded FILE` with a saved decision or `--model qwen2.5:0.5b --seed 11` with that model already installed in a local Ollama service. The live adapter sends the request, base digest, seven nodes, policy and catalog to loopback only. It defaults to port 11434, configurable with `WEAVER_OLLAMA_PORT`. No service or weights are required for normal operation. The browser uses the grammar. Model output selects a catalog entry and cannot supply executable code, override the base, authorize a physical change or publish. One malformed reply can be repaired once. Decisions, attempts and rationales are retained in portable projects. Treat bundles as private when requests are sensitive.
+
+The [M6 pilot](experiments/m6/README.md) found **zero correct clear edits in 36 live attempts**. The host prevented wrong-scope actions. The live adapter remains experimental.
 
 ## M5 · Threaded CPU and Metal
 

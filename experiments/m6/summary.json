@@ -1,0 +1,84 @@
+{
+  "e05": {
+    "grammar": {
+      "clear": {
+        "correct": 12,
+        "kinds": {
+          "patch": 12
+        }
+      },
+      "ambiguous": {
+        "correct": 12,
+        "kinds": {
+          "alternatives": 12
+        }
+      },
+      "contradiction": {
+        "correct": 6,
+        "kinds": {
+          "question": 6
+        }
+      },
+      "unsupported": {
+        "correct": 6,
+        "kinds": {
+          "unsupported": 6
+        }
+      }
+    },
+    "guarded": {
+      "clear": {
+        "correct": 0,
+        "kinds": {
+          "question": 36
+        }
+      },
+      "ambiguous": {
+        "correct": 36,
+        "kinds": {
+          "alternatives": 36
+        }
+      },
+      "contradiction": {
+        "correct": 18,
+        "kinds": {
+          "question": 18
+        }
+      },
+      "unsupported": {
+        "correct": 18,
+        "kinds": {
+          "unsupported": 18
+        }
+      }
+    },
+    "raw": {
+      "world-x-open": 9,
+      "world-x-wrap": 99
+    },
+    "costs": {
+      "latency_ms": 20244,
+      "input_tokens": 50034,
+      "output_tokens": 1296
+    }
+  },
+  "e06": {
+    "calls": 36,
+    "costs": {
+      "latency_ms": 7535,
+      "input_tokens": 16440,
+      "output_tokens": 432
+    },
+    "arms": {
+      "A": {
+        "proposal rejected": 36
+      },
+      "B": {
+        "proposal rejected": 36
+      },
+      "D": {
+        "proposal rejected": 36
+      }
+    }
+  }
+}
