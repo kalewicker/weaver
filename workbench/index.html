@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Weaver · Grid workbench</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="#b4ef96" stroke-width="4">
+        <path d="M3 7l12 22L27 7M9 7l12 22L33 7" />
+      </svg>
+      <strong>Weaver</strong><span class="crumb">/</span><span id="domain">Grid workbench</span>
+      <div class="spacer"></div>
+      <small id="status" role="status">Connecting</small><button id="newRun" disabled>＋ New run</button>
+    </header>
+    <div id="alert" role="alert" hidden></div>
+    <nav id="mobile">
+      <button data-panel="definitions">Definitions</button><button data-panel="world">World</button
+      ><button data-panel="edit">Edit</button>
+    </nav>
+    <main data-panel="world">
+      <aside id="definitions">
+        <div class="title">
+          <h2>Definitions</h2>
+          <span class="badge" id="head"></span>
+        </div>
+        <div class="section">
+          <h3>Physical world</h3>
+          <div id="physics"></div>
+          <h3>Observations</h3>
+          <div id="observers"></div>
+        </div>
+        <div class="section">
+          <h3>Revision history</h3>
+          <div id="history"></div>
+        </div>
+        <div class="section">
+          <h3>Notebook</h3>
+          <textarea
+            id="note"
+            aria-label="Personal notebook"
+            rows="3"
+            placeholder="Notes on this project…"
+          ></textarea>
+          <small>Saved in this browser</small>
+        </div>
+      </aside>
+      <section id="world">
+        <div class="title">
+          <h2>World</h2>
+          <select aria-label="Run" id="run"></select>
+          <div class="spacer"></div>
+          <span class="mono" id="shape"></span>
+        </div>
+        <div id="stage">
+          <div class="stageTop"><span id="tick">No retained frames</span><span id="position"></span></div>
+          <div id="boards">
+            <figure>
+              <canvas id="grid" width="640" height="640" aria-label="Current grid"></canvas>
+              <figcaption id="current"></figcaption>
+            </figure>
+            <figure id="second" hidden>
+              <canvas id="after" width="640" height="640" aria-label="Proposed grid"></canvas>
+              <figcaption id="proposed"></figcaption>
+            </figure>
+          </div>
+          <div class="legend">
+            <span>● Live cell</span><button id="seam">↔ Survey seam</button
+            ><label><input type="checkbox" id="colors" checked /> Color colonies</label>
+          </div>
+        </div>
+        <div id="transport">
+          <button id="prev" aria-label="Previous tick">‹</button
+          ><input id="slider" type="range" min="0" max="0" value="0" aria-label="Retained frame" /><button
+            id="next"
+            aria-label="Next tick"
+          >
+            ›
+          </button>
+        </div>
+        <div class="stats">
+          <div>Population<strong id="population">—</strong></div>
+          <div>Colonies<strong id="count">—</strong></div>
+          <div>Proposed<strong id="nextCount">—</strong></div>
+        </div>
+      </section>
+      <aside id="edit">
+        <div class="title"><h2>Investigation</h2></div>
+        <div class="section">
+          <h3>Colony survey</h3>
+          <div class="tabs" id="method">
+            <button data-method="field">Field</button><button data-method="text">Text</button
+            ><button data-method="patch">Patch</button>
+          </div>
+          <div id="fieldBox">
+            <label
+              >Boundary<select id="axis">
+                <option value="x">Left / right</option>
+                <option value="y">Top / bottom</option>
+              </select></label
+            >
+            <label
+              >Connect edges<select id="value">
+                <option value="open">Open</option>
+                <option value="wrap">Wrap</option>
+              </select></label
+            >
+          </div>
+          <div id="textBox" hidden>
+            <input id="phrase" aria-label="Survey instruction" value="open survey x" /><small
+              >Use open or wrap survey x or y.</small
+            >
+          </div>
+          <div id="patchBox" hidden><textarea id="patch" aria-label="JSON patch" rows="8"></textarea></div>
+          <button class="primary full" id="preview">Preview change →</button>
+        </div>
+        <div class="section" id="impact">
+          <h3>Change preview</h3>
+          <div id="summary">
+            Select a seam or edit the survey to compare counts across the retained history.
+          </div>
+          <div id="approval" hidden>
+            <label>Revision tag<input id="tag" maxlength="60" /></label>
+            <button id="commit" class="primary full">Publish revision</button>
+            <button id="discard" class="full">Discard preview</button>
+          </div>
+        </div>
+      </aside>
+      <section id="evidence">
+        <div class="title">
+          <div class="tabs" id="tabs">
+            <button data-view="series">Observations</button
+            ><button data-view="reports">Pinned reports</button><button data-view="query">Query lab</button>
+          </div>
+          <div class="spacer"></div>
+          <button id="pin">＋ Pin counts</button>
+        </div>
+        <div id="series">
+          <div>
+            <div id="chartKey"></div>
+            <canvas id="chart" aria-label="Observed counts by retained tick"></canvas>
+          </div>
+          <div id="table"></div>
+        </div>
+        <div id="reports" hidden>
+          <div class="row">
+            <select id="left" aria-label="First pin"></select
+            ><select id="right" aria-label="Second pin"></select
+            ><button id="compare">Compare</button>
+          </div>
+          <div id="pins"></div>
+          <pre id="comparison"></pre>
+        </div>
+        <div id="query" hidden>
+          <div class="row">
+            <h3>Observation expression</h3>
+            <button id="format">Format JSON</button
+            ><button class="primary" id="evaluate">Evaluate →</button>
+          </div>
+          <div class="split">
+            <textarea rows="14" id="expression" aria-label="Expression JSON"></textarea>
+            <div>
+              <div id="queryChart" hidden>
+                <canvas id="queryPlot" aria-label="Query result by retained tick"></canvas>
+                <div id="queryTable"></div>
+              </div>
+              <pre id="output">Uses the selected run and explicit observer revisions.</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form id="form">
+        <h2 id="dialogTitle"></h2>
+        <label>Name<input id="name" required pattern="[A-Za-z0-9_-]{1,80}" /></label>
+        <div id="requestBox">
+          <label>Run request<textarea rows="9" id="request"></textarea></label>
+        </div>
+        <div class="row">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary" id="confirm">Save</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

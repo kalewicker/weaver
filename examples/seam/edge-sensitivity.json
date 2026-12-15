@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "reads": ["R0/colonies", "R1/colonies"],
+  "body": {
+    "op": "let", "id": "before",
+    "value": {"op":"observe-series/1", "revision":"R0", "query":"colonies"},
+    "body": {
+      "op": "let", "id": "after",
+      "value": {"op":"observe-series/1", "revision":"R1", "query":"colonies"},
+      "body": {
+        "op": "pair/1",
+        "left": {
+          "op":"first-difference/1",
+          "left":{"op":"ref","id":"before"}, "right":{"op":"ref","id":"after"}
+        },
+        "right": {
+          "op":"map-aligned/1", "a":"x", "b":"y",
+          "left":{"op":"ref","id":"before"}, "right":{"op":"ref","id":"after"},
+          "body":{"op":"absolute-difference/1","left":{"op":"ref","id":"x"},"right":{"op":"ref","id":"y"}}
+        }
+      }
+    }
+  }
+}

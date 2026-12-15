@@ -24,9 +24,30 @@ bin/weaver compare demo original revised --first-difference
 bin/weaver explain demo revised --tick 0
 ```
 
-[The journey](tests/journey.sh) lists all commands and arguments. Every invocation starts a new process and emits JSON. Errors return a nonzero status with an error code and detail. Only run, resume, build and verify load simulation code. Set WEAVER_OFFLINE=1 to disable those commands as well. The E00 suite runs its own fixtures independently of the selected project.
+[The journey](tests/journey.sh) lists all commands and arguments. Every invocation starts a new process and emits JSON. Errors return a nonzero status with an error code and detail. The workbench starts the simulator only for an explicit run request. Set WEAVER_OFFLINE=1 to disable those commands as well. The E00 suite runs its own fixtures independently of the selected project.
 
 Use [the example world](examples/seam/world.json), [request](examples/seam/request.json) and [patch](examples/seam/open-survey-x.json) as templates. The [operator definitions](domains/grid/README.md) describe the grid semantics. Observations cover exactly the requested retained ticks. An absent referenced frame fails with MISSING_FRAME. There is no automatic replay. Inspect the reported tick labels when using sparse retention.
+
+## M4 · Local workbench
+
+With Python 3.10+ and SBCL, initialize a fresh project and open the local URL printed by the server.
+
+```sh
+bin/weaver init demo --world examples/seam/world.json --tag R0
+bin/weaver serve demo
+```
+
+If you already ran the CLI journey, skip initialization. Choose **New run** if the project is empty. Pin the counts, click a live cell at the left or right seam, and inspect the synchronized grids before publishing. The [workbench guide](workbench/README.md) covers pinning, restore, the four edit paths, two-editor conflicts and query syntax.
+
+![Synchronized seam preview with a highlighted split and aligned observation table](workbench/preview.png)
+
+With R0 and R1 available, run the same bounded query in the browser or from the CLI. Substitute the saved run name if needed.
+
+```sh
+bin/weaver query demo --run run-01 --expression examples/seam/edge-sensitivity.json
+```
+
+The seam example yields the first disagreement at tick zero and absolute differences of `[1,0,1]`.
 
 ## M3 · Disposable scalar target
 
@@ -71,7 +92,7 @@ assert sha256(b'5:blobs25:' + frame).hexdigest() == '8ba7d368060dc8fc955fe517a5e
 
 ## M2 design review
 
-The offline edit passed for the fixed grid profile. The separate role closures were sufficient to distinguish a survey edit from an intervention. The next milestone is M3, a disposable scalar C++20 target with export, clean rebuild, full-state comparison and continuation.
+The offline edit passed for the fixed grid profile. The separate role closures were sufficient to distinguish a survey edit from an intervention. M3 added disposable scalar C++20 targets, verified transfer and continuation.
 
 | Check | Evidence and scope |
 | --- | --- |

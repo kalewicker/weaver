@@ -1,3 +1,4 @@
 #!/bin/sh
 set -eu
+if [ "${1:-}" = serve ]; then shift; exec python3 "$(dirname "$0")/../workbench/server.py" "$@"; fi
 exec sbcl --script "$(dirname "$0")/../src/start.lisp" "$@"

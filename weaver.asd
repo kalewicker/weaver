@@ -11,6 +11,8 @@
                (:file "targets/cpp/emit")
                (:file "targets/cpp/host")
                (:file "domains/grid/run")
+               (:file "src/query")
+               (:file "src/workbench")
                (:file "src/portable")
                (:file "evaluator/e00")
                (:file "evaluator/e02")

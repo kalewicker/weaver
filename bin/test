@@ -12,3 +12,4 @@ python3 tests/integration.py
 python3 tests/offline.py
 python3 tests/trajectories.py
 python3 tests/m3.py
+python3 tests/m4.py

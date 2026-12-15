@@ -8,7 +8,7 @@
       (ensure-that (and (member k allowed :test #'equal) (not (field opts k)))
                    "INVALID_COMMAND" "Unexpected option ~a" k)
       (setf (gethash k opts)
-            (if (any-of k "--no-build" "--no-replay" "--json" "--first-difference") 1
+            (if (any-of k "--no-build" "--no-replay" "--json" "--with-run" "--first-difference") 1
                 (or (pop args) (fail "INVALID_COMMAND" "Missing value ~a" k)))))
     opts))
 (defun natural-option (k)
@@ -27,6 +27,9 @@
                  `(when (equal cmd ,name)
                     (let ((*options* (options args (cons "--json" ',flags))))
                       (return-from dispatch (progn ,@body))))))
+      (command "workbench" ("--with-run") (workbench-request (parse-json (read-line))))
+      (command "query" ("--run" "--expression")
+        (query-eval (lookup "runs" (opt "--run")) (read-json (opt "--expression"))))
       (command "export" ("--to") (transfer (opt "--to") nil))
       (command "init" ("--world" "--tag")
         (publish (check-graph (read-json (opt "--world"))) (opt "--tag") "" "" "init"))
