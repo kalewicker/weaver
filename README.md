@@ -69,9 +69,24 @@ bin/weaver verify restored --suite scalar-corpus
 - **Resume.** A retained tick is the input state. Resume defaults to the source revision. An optional `--revision` must match the source dynamics. A new run records the parent run ID, initial tick and absolute snapshot labels. Its embedded request uses relative offsets. All resumed frames are retained through the new endpoint, which must be at most tick 128.
 - **Transfer.** Export traverses the current head, history, tags, runs, proposals, checks and pins. It excludes caches, workers, temporary files and unreferenced objects. Import verifies the file hashes, version locks and reachable records, stages a sibling directory, rechecks the copy and renames it into place. The destination must not exist. Use trusted projects and bundles. Hashes do not establish authorship.
 - **E02.** With at least one saved run, Weaver exports and imports into a separate clean directory per recipe. It replays every saved request, compares all generated states to SBCL, checks retained bytes and final digests against history, and resolves existing pins. A separate 40-step test on the head world checks both reference-to-scalar and scalar-to-reference continuation at tick 17. The source project stays unchanged. The JSON result includes the bundle ID, build, source and artifact hashes, comparison scope and pin count.
-- **Scalar corpus.** Eight batches cover all 512 inputs under four boundaries for each recipe. These are one-step transition checks. E00 continues to check observer composition. Threaded CPU, Metal and performance comparisons remain open.
+- **Scalar corpus.** Eight batches cover all 512 inputs under four boundaries for each recipe. These are one-step transition checks. E00 continues to check observer composition. M5 extends these checks to threaded CPU and Metal.
 
 See the [worker protocol](targets/cpp/README.md) and [M3 integration tests](tests/m3.py). M4 is the workbench and bounded observation expressions.
+
+## M5 · Threaded CPU and Metal
+
+The [M5 study](experiments/m5/README.md) records the hardware checks, full and sparse worker costs, cold probes and limits. All 12 ordered snapshot transfers passed on the tested M1 Pro. Four CPU participants performed well on the largest short jobs. Metal setup dominated this eight-step workload. Weaver leaves the target choice explicit.
+
+Use an initialized project with a retained run. The threaded target accepts 1–64 participants and defaults to four. Metal requires macOS, an Objective-C++ compiler, Apple frameworks and access to a Metal device. An unavailable device returns `UNAVAILABLE_TARGET`. Building the host alone does not qualify GPU execution.
+
+```sh
+bin/weaver run demo --target threaded --workers 4 --revision R0 --request examples/seam/request.json --name parallel
+bin/weaver resume demo --run parallel --tick 2 --steps 38 --target metal --name gpu-tail
+bin/weaver verify demo --suite E01 --target threaded --workers 8
+bin/weaver verify demo --suite E02 --target metal
+```
+
+E01 runs the frozen corpus and complete reference traces for both recipes. E02 checks the requested compiled target and SBCL on a clean import. Both suites default to scalar. The separate [qualification harness](experiments/m5/qualify.py) also checks transfers between compiled targets. Each ordinary compiled run still pays for independent SBCL verification. The routine test suite reports an unavailable GPU separately.
 
 ## Revision and evidence model
 

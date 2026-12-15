@@ -1,6 +1,6 @@
-# Scalar worker contract v1
+# Worker contract v1
 
-The host emits a fixed synchronous plan and the worker template as one C++20 translation unit. The source comments map the dimensions to `board`, rule bytes to `life`, lookups to `motion-edge`, and the loop to `step`. The build key covers the transition closure, stages, emitted text with an empty key, compiler version, platform, ABI, flags and recipe. Source and executable SHA-256 values are computed separately after specialization and compilation. Cached builds require matching metadata and both digests. A project cache is trusted local executable content.
+The host emits a fixed synchronous plan and the worker template as one C++20 or Objective-C++ translation unit. The source comments map the dimensions to `board`, rule bytes to `life`, lookups to `motion-edge`, and the loop to `step`. The build key covers the transition closure, stages, emitted text with an empty key, compiler version, platform, ABI, flags and recipe. Source and executable SHA-256 values are computed separately after specialization and compilation. Cached builds require matching metadata and both digests. A project cache is trusted local executable content.
 
 ## One invocation
 
@@ -10,7 +10,7 @@ The working directory is private to the job. Standard input is one canonical UTF
 {"budget":128,"build":"…","cases":1,"contract":1,"dynamics":"…","height":5,"initial":17,"input":"…","recipe":"direct","steps":2,"target":"scalar","ticks":[17,18,19],"width":5}
 ```
 
-The host always asks for the complete contiguous trace. User retention is applied after checking. The worker reads `input.bin` and writes `<absolute-tick>.bin` for each tick including the input. One frame is width × height bytes, each 0 or 1, row-major. The special 3 × 3 corpus job packs 512 independent frames back to back with one step and disjoint buffer slices. Wire hashes cover raw file bytes, distinct from tagged project blob IDs.
+The ordinary host asks for the complete contiguous trace. Benchmark jobs may request strictly increasing tick subsets including both endpoints. User retention is applied after checking. The worker reads `input.bin` and writes `<absolute-tick>.bin` for each tick including the input. One frame is width × height bytes, each 0 or 1, row-major. The special 3 × 3 corpus job packs 512 independent frames back to back with one step and disjoint buffer slices. Wire hashes cover raw file bytes, distinct from tagged project blob IDs.
 
 Standard output is JSON with build, dynamics, target, status, elapsed microseconds and ordered frame records containing tick, bytes and sha256. The host checks identity, coverage, lengths, binary values, hashes and initial bytes. Ordinary runs also undergo full-state comparison. The host allows 30 seconds for compilation and 15 seconds per worker process.
 
@@ -23,3 +23,11 @@ Standard output is JSON with build, dynamics, target, status, elapsed microsecon
 | 5 | Internal failure |
 
 A worker failure leaves an incomplete job in the project's temporary area. A numerical disagreement records the first differing position and tick, previous input, expected and actual frames, world and build in content-addressed storage. The diagnostic names that evidence. It is outside the published run index and is excluded from portable exports. The worker is local and trusted. This process boundary does not sandbox arbitrary code.
+
+## Backends
+
+The build digest includes the selected target and specialized source. Worker count belongs to the job and run manifest. Threaded jobs append an integer `workers` field after width. Results echo the participant count (zero for other targets) and include nanoseconds for setup, input, compute and snapshot handling.
+
+- Scalar uses the original serial loop. The threaded [team](team.hpp) partitions rows at floor(rank × height / participants). Empty partitions participate in both barriers. The caller handles the first partition. Each tick ends with a rendezvous before buffer exchange.
+- The [Metal host](../metal/engine.mm) compiles the embedded [shader](../metal/kernel.metal) at runtime. Independent batch cases occupy distinct z planes. Padded 8 × 8 groups check x and y bounds. Shared buffers alternate after command completion. There is no CPU fallback under the Metal name.
+- All three backends support direct indexing and precomputed axis tables. Observations remain in SBCL. The larger 1024² profile is isolated to the standalone benchmark builder.

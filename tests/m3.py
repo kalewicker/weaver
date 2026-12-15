@@ -34,7 +34,8 @@ def wire_test(directory, build):
             assert proc.returncode == status, proc
 
         check(0)
-        for invalid in [dict(build='wrong'), dict(width=4), dict(ticks=[0, 2]), dict(extra=1),
+        check(0, ticks=[0, 2])
+        for invalid in [dict(build='wrong'), dict(width=4), dict(ticks=[0, 1]), dict(ticks=[0, 1, 1, 2]), dict(extra=1),
                         dict(dynamics='old'), dict(recipe='tables'), dict(contract=2)]:
             check(2, **invalid)
         check(4, steps=129)

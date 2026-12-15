@@ -1,0 +1,97 @@
+{
+  "machine": "MacBookPro18,3\n8\nApple M1 Pro",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "os": "15.8.3",
+  "protocol": "678ef9adb7d7b910b9ceb6f0fe5dc57cffc11b5ff8236c6839b08a9787e1777e",
+  "before": {
+    "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=37224547)\t80%; AC attached; not charging present: true",
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  },
+  "builds": [
+    {
+      "size": 64,
+      "target": "scalar",
+      "phase": "build",
+      "build_ns": 1177240625,
+      "key": "64fa58b4a28af8a22ca3f3e488592171739ab5e6962d5b9c9bb3a2db8a91e9f9",
+      "artifact": "b89ccf2c195f856f51b5b84a341e6601bb5282b3f1cdc1a781bb7ef94a35c6ff",
+      "source": "87d763aaada4505c4fd0ab6b21154741edcbe1f006b2728af6bd65fd186d4552"
+    },
+    {
+      "size": 64,
+      "target": "threaded",
+      "phase": "build",
+      "build_ns": 1021295708,
+      "key": "61995f8966978d758dab0a1a1ac5be829ce8bb1ad4f588a63abbae838d6bda62",
+      "artifact": "ca00b81c173449190d706812fcf0e8631de1e5e54dd43168f6f6e0fa45186cf5",
+      "source": "dfab0ad5944418ba5f0d9b7057f5fad713893a18ed183f1177a26e7cbff25006"
+    },
+    {
+      "size": 64,
+      "target": "metal",
+      "phase": "build",
+      "build_ns": 1257299458,
+      "key": "7a8655329260870b95c4783ab16851ebe3fb3b3ea2c215403280eada3696521f",
+      "artifact": "c80e6d6595e32b452dbd74606aee1fd60a0413abb1baea2c5b54a7010f12fc55",
+      "source": "ac2cafbe40dc64f0570e0468db20c3db150a3b8260f2b2e212c01deed165b2e0"
+    },
+    {
+      "size": 256,
+      "target": "scalar",
+      "phase": "build",
+      "build_ns": 845073041,
+      "key": "72e6a3aa4ca5515618d5b33b062438c237f70e04761ee699ce973fe18f2efc91",
+      "artifact": "65ecf824c3949f0f07437ddcc17e1f56bc9a743b30a27389ff09bf45aea982c2",
+      "source": "378142bbb9c7fd783bd85a18e69859f887b9c7ce93718f501df5da6d0f91fcec"
+    },
+    {
+      "size": 256,
+      "target": "threaded",
+      "phase": "build",
+      "build_ns": 942534042,
+      "key": "d67d992b79886857f1a20abcedbcd7c6a6520d058548a7bb0a625009931c6aaf",
+      "artifact": "ca73b01fa5a6fd5607afd2f0dc77682665991bc2a39bc7a43a7982c958a08002",
+      "source": "f06dc32145417091df85786e2b30e3eb1f12bf8d628386e96554e4fcc5efed91"
+    },
+    {
+      "size": 256,
+      "target": "metal",
+      "phase": "build",
+      "build_ns": 1097935750,
+      "key": "0771bc23dec88345c89e59f8a6b5fd7e5b93db7487db73dd565f68ad2ee32bb6",
+      "artifact": "f778ce378570282f3d43910966c6f46deb64b2588d259ee677970568e6824945",
+      "source": "8606219e85ebbbed6ca3820b8a6b3c7f78c9731fd7a2c3a402b98ea365116911"
+    },
+    {
+      "size": 1024,
+      "target": "scalar",
+      "phase": "build",
+      "build_ns": 829707750,
+      "key": "67624ea5944989434eddfc4e9c5e7effebeaea7b64563aaca85bb386fd26abdb",
+      "artifact": "acef20ee62945600774f63a04da3c6cf59091003029271459dcaf91aab4aafbd",
+      "source": "5f6a7731581d91fef066cf18afac340bfe8f4a007127a3d968c2a8d299c40e4c"
+    },
+    {
+      "size": 1024,
+      "target": "threaded",
+      "phase": "build",
+      "build_ns": 906058750,
+      "key": "0eb25b2f298d897bec6c3d6c9364d34d9c7afd702220bae264a61c9a2c7b77bd",
+      "artifact": "9f75d9d25c251614aead4c4c62bd7a1c9a3745c3b35250b7d0f2cf821b395603",
+      "source": "69c488e66a6ced8912ff3836b13e72f2e9863d77a4de7175caa5758c14c4cb88"
+    },
+    {
+      "size": 1024,
+      "target": "metal",
+      "phase": "build",
+      "build_ns": 1128278292,
+      "key": "68db944522b3d3fdb6c859aede60cd5fd94e2715605d8c3e7c268f9262f0e211",
+      "artifact": "43c36e0c7dc380044d828c85257026456645afd50affcfd84224a73d3402698c",
+      "source": "1e969bff04b05101592f1301955150062ccfeb2a13728653bc5a75c6c45656a4"
+    }
+  ],
+  "after": {
+    "power": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=37224547)\t80%; AC attached; not charging present: true",
+    "thermal": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  }
+}
