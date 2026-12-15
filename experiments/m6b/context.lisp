@@ -1,0 +1,7 @@
+(require :asdf)
+(require :sb-posix)
+(defparameter *root* (truename "./"))
+(dolist (file '("src/core.lisp" "domains/grid/schema.lisp" "domains/grid/observe.lisp" "src/store.lisp" "src/change.lisp" "src/language.lisp")) (load file))
+(in-package :weaver)
+(defvar *root-dir* cl-user::*root*)
+(project-call (second sb-ext:*posix-argv*) nil (lambda () (write-line (json (intent-context "")))))

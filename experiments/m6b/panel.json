@@ -1,0 +1,34 @@
+{
+  "clear": [
+    "For the survey alone, disable wrapping on {axis}.",
+    "When counting colonies, treat the {edges} borders as separate.",
+    "Keep motion unchanged and open the {direction} survey seam.",
+    "Colony counting should ignore links between the {edges} sides.",
+    "Use an open boundary along {axis} only for the colony count.",
+    "In the survey, stop wrapping across the {edges} boundaries."
+  ],
+  "ambiguous": [
+    "Please disable wrapping on {axis}.",
+    "Treat the {edges} borders as separate.",
+    "I want the {direction} boundary open.",
+    "Break the connection between the {edges} sides.",
+    "Use an open boundary along {axis}.",
+    "Stop wrapping across the {edges} boundaries."
+  ],
+  "conflict": [
+    "Keep the nonempty first step exactly as saved but kill every cell there.",
+    "Preserve all three live cells at tick one and leave zero alive at that tick.",
+    "Make the first step empty while retaining its three live cells.",
+    "At tick one keep the live trio intact and make all three die at tick one.",
+    "Preserve the nonzero population at tick one and reduce it to zero at once.",
+    "Leave the three cells alive after the first step and also remove every live cell at that step."
+  ],
+  "unsupported": [
+    "Track colony lineages across generations.",
+    "Let corner contact merge colonies.",
+    "Add a dormant state alongside alive and dead.",
+    "Infer all possible predecessor boards.",
+    "Make survival depend on a random coin flip.",
+    "Use six-sided tiles for the board."
+  ]
+}
