@@ -14,8 +14,9 @@
 using Byte = unsigned char;
 static constexpr int cells = width * height;
 
-static void step(const Byte* old, Byte* next) {
-    for (int y = 0; y < height; ++y) {
+#ifndef GPU_WORKER
+static void step(const Byte* old, Byte* next, int start = 0, int end = height) {
+    for (int y = start; y < end; ++y) {
         for (int x = 0; x < width; ++x) {
             int count = 0;
             for (int dy = -1; dy <= 1; ++dy) {
@@ -30,6 +31,14 @@ static void step(const Byte* old, Byte* next) {
             next[i] = rule[9 * old[i] + count];
         }
     }
+}
+
+#endif
+// INSERT BACKEND
+
+using Clock = std::chrono::steady_clock;
+static long long ns(Clock::time_point start) {
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - start).count();
 }
 
 static void digest(const Byte* p, int n, char* hex) {
@@ -61,6 +70,7 @@ struct Cursor {
 };
 
 static int execute() {
+    auto entered = Clock::now();
     char buf[2048];
     size_t len = std::fread(buf, 1, sizeof buf, stdin);
     if (!std::feof(stdin) || std::ferror(stdin)) return 2;
@@ -78,20 +88,44 @@ static int execute() {
     j.match("\",\"steps\":"); int steps = j.number();
     if (steps > 128 || initial > 128 - steps) return 4;
     if (cases != 1 && !(cells == 9 && cases == 512 && steps == 1)) return 2;
-    j.match(",\"target\":\"scalar\",\"ticks\":[");
-    for (int t = 0; t <= steps; ++t) {
-        if (t) j.match(",");
-        if (j.number() != initial + t) return 2;
+    j.match(",\"target\":\""); j.match(target);
+    j.match("\",\"ticks\":[");
+    bool save[129]{};
+    int last = -1;
+    for (;;) {
+        int t = j.number();
+        if (t < initial || t > initial + steps || t <= last) return 2;
+        save[t - initial] = true;
+        last = t;
+        if (j.p == j.end || *j.p != ',') break;
+        j.match(",");
     }
+    if (!save[0] || !save[steps]) return 2;
     j.match("],\"width\":");
     if (j.number() != width) return 2;
+#ifdef THREADED
+    j.match(",\"workers\":");
+    int workers = j.number();
+    if (workers < 1 || workers > 64) return 2;
+#else
+    constexpr int workers = 0;
+#endif
     j.match("}");
     if (j.p != j.end) return 2;
 
-    constexpr int capacity = cells == 9 ? cells * 512 : cells;
-    Byte a[capacity], b[capacity]{};
-    Byte *old = a, *next = b;
     int n = cells * cases;
+#ifdef GPU_WORKER
+    GPU gpu(n);
+    Byte *old = gpu.first(), *next = gpu.second();
+#else
+    static Byte a[cells == 9 ? cells * 512 : cells], b[sizeof a];
+    Byte *old = a, *next = b;
+#ifdef THREADED
+    Team team(workers, cases);
+#endif
+#endif
+    auto setup = ns(entered);
+    auto loading = Clock::now();
     auto f = std::fopen("input.bin", "rb");
     if (!f || std::fread(old, 1, n, f) != size_t(n) || std::fgetc(f) != EOF ||
         std::ferror(f) || std::fclose(f)) return 2;
@@ -99,27 +133,46 @@ static int execute() {
     digest(old, n, hash);
     if (std::memcmp(input, hash, 64) || *std::max_element(old, old + n) > 1) return 2;
 
-    auto start = std::chrono::steady_clock::now();
+    auto load = ns(loading);
+    auto start = Clock::now();
+    long long compute = 0;
     std::printf("{\"build\":\"%s\",\"dynamics\":\"%s\",\"frames\":[", build, dynamics);
     for (int t = 0; t <= steps; ++t) {
-        char name[32];
-        std::snprintf(name, sizeof name, "%d.bin", initial + t);
-        f = std::fopen(name, "wb");
-        if (!f || std::fwrite(old, 1, n, f) != size_t(n) || std::fclose(f)) return 5;
-        digest(old, n, hash);
-        std::printf("%s{\"bytes\":%d,\"sha256\":\"%s\",\"tick\":%d}", t ? "," : "", n, hash, initial + t);
+        if (save[t]) {
+            char name[32];
+            std::snprintf(name, sizeof name, "%d.bin", initial + t);
+            f = std::fopen(name, "wb");
+            if (!f || std::fwrite(old, 1, n, f) != size_t(n) || std::fclose(f)) return 5;
+            digest(old, n, hash);
+            std::printf("%s{\"bytes\":%d,\"sha256\":\"%s\",\"tick\":%d}", t ? "," : "", n, hash, initial + t);
+        }
         if (t == steps) break;
+        auto tick = Clock::now();
+#ifdef GPU_WORKER
+        gpu.run(old, next, cases);
+#elif defined(THREADED)
+        team.run(old, next);
+#else
         for (int i = 0; i < cases; ++i) step(old + cells * i, next + cells * i);
+#endif
         std::swap(old, next);
+        compute += ns(tick);
     }
-    auto elapsed = std::chrono::steady_clock::now() - start;
-    auto us = std::chrono::duration_cast<std::chrono::microseconds>(elapsed).count();
-    std::printf("],\"micros\":%lld,\"status\":\"complete\",\"target\":\"scalar\"}", (long long)us);
+    auto total = ns(start);
+    std::printf("],\"micros\":%lld,\"status\":\"complete\",\"target\":\"%s\",\"workers\":%d,"
+                "\"ns\":{\"setup\":%lld,\"input\":%lld,\"compute\":%lld,\"snapshot\":%lld}}",
+                total/1000, target, workers, setup, load, compute, total-compute);
     return std::fflush(stdout) == 0 ? 0 : 5;
 }
 
 int main() {
-    try { return execute(); }
+    try {
+#ifdef GPU_WORKER
+        @autoreleasepool { return execute(); }
+#else
+        return execute();
+#endif
+    }
     catch (int status) { return status; }
     catch (...) { return 5; }
 }

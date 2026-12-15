@@ -13,6 +13,7 @@
     ("colonies" "observe" "components4/1" "space" "board" "edge" "survey-edge")
     ("population" "observe" "live-count/1" "space" "board")))
 
+(defvar *axis-limit* 256)
 (defun check-graph (doc)
   (shape doc "schema" "domain" "nodes" "roots")
   (let ((nodes (obj)) (incoming (obj)) (items (field doc "nodes")))
@@ -46,7 +47,7 @@
                    "ROLE_MISMATCH" "roots")
       (let* ((board (typed "board" "board" "width" "height"))
              (w (field board "width")) (h (field board "height")))
-        (ensure-that (and (typep w '(integer 3 256)) (typep h '(integer 3 256))) "INVALID_SIZE" "Board")
+        (ensure-that (and (integerp w) (integerp h) (<= 3 w *axis-limit*) (<= 3 h *axis-limit*)) "INVALID_SIZE" "Board")
         (make-world :document doc :nodes nodes :incoming incoming :width w :height h)))))
 
 (defun grid (w) (make-array (* (world-width w) (world-height w)) :element-type '(unsigned-byte 8) :initial-element 0))

@@ -1,0 +1,16 @@
+;; Run only in a temporary benchmark directory supplied by the harness.
+(require :asdf)
+(require :sb-posix)
+(dolist (file '("src/core.lisp" "domains/grid/schema.lisp" "domains/grid/observe.lisp"
+                "src/store.lisp" "src/change.lisp"))
+  (load file))
+(in-package :weaver)
+(defvar *root-dir* (truename "./"))
+(load "targets/cpp/emit.lisp")
+(destructuring-bind (dir side target) (cdr sb-ext:*posix-argv*)
+  (let* ((*project* dir) (*axis-limit* 1024) (n (parse-integer side))
+         (doc (read-json "examples/seam/world.json")) (board (node (check-graph doc) "board")))
+    (assert (member n '(64 256 1024)))
+    (setf (gethash "width" board) n (gethash "height" board) n)
+    (ensure-directories-exist (path "tmp/"))
+    (write-line (json (worker-build (check-graph doc) "direct" target)))))

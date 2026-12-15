@@ -1,0 +1,826 @@
+{
+  "scalar-E01": {
+    "backend_builds": 16,
+    "corpus": {
+      "batches": 8,
+      "cases_per_recipe": 2048,
+      "recipes": [
+        "direct",
+        "tables"
+      ],
+      "suite": "scalar-corpus",
+      "target": "scalar"
+    },
+    "suite": "E01",
+    "target": "scalar",
+    "traces": [
+      {
+        "build": "f2fc17a91535a613b51fe812c264adc017d9dec5ba46584127d9b2d4694e33bf",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "direct",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "ed9a11cb52387a258a45bd383689bc014089f030b2d0623139b32ede73263665",
+        "steps": 17
+      },
+      {
+        "build": "e884ce8a3347d76e0a8f84362348f5a53d2eeb47f88afd63dbf6c68df419a615",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "tables",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "67d7fe9a5e2c5833e49b034128d7301ffe79b6b2baea4970c4cdf3766942bbee",
+        "steps": 17
+      },
+      {
+        "build": "61c3f008ae744177914005413451b78f1d1551a270b0220a3ef538e71f9272f5",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "direct",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "d576a5605d88212ad964d8f23c5d499ba020e84cac96d76ab50ceab846bb8826",
+        "steps": 128
+      },
+      {
+        "build": "1ff2b098ecabcc3ab2ec056341d9ce0dd4500f5247b4e7cba7bcadf6103bec9a",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "tables",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "fcb033b7335b4eab18e48c505f0afe2c0c488c23c76d49768e8d592110f395e3",
+        "steps": 128
+      },
+      {
+        "build": "34e20810489d1cf5625ce1c30609b843a7b891fc37d0cc05b91ed7a9c11e23fd",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "direct",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "0b841779d651cf337569e4890750db215e28f266c2bd13c764bdf0cf93672dd6",
+        "steps": 41
+      },
+      {
+        "build": "cd3ef7c8a4f03e799edd21479a50e336f9f7ba6e389b6aba4f5f5e4a7d0e7d3e",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "tables",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "4597da2e3489e6fcb0fef06eeafb9f27410ec365fb85f2b8cfee7ba464aeea58",
+        "steps": 41
+      },
+      {
+        "build": "21534e11e6ac1210062d054cd79d14914d8c3a3b6f28d88d5ed16021acaf4c17",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "direct",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "87e806af8abacec69031fd406905f874b0538ee000597fd854b37254b22b6d0e",
+        "steps": 4
+      },
+      {
+        "build": "12d6b231b7c595bf070a26712191e957969d5677cc25937b9c6abb5a8f2db355",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "tables",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "71098e03db7345ca45c0979e10a4edda4edc6dd5bc5435d46636e7a71e2275cb",
+        "steps": 4
+      }
+    ],
+    "transition_calls": 190,
+    "workers": 0
+  },
+  "scalar-E02": {
+    "backend_builds": 2,
+    "bundle": "b328d67cdff35777e1742627aa9e20f91c5ded8078ccf78e02b1ed202e0d8594",
+    "recipes": [
+      {
+        "cold_builds": 1,
+        "continuations": [
+          "reference-to-scalar",
+          "scalar-to-reference"
+        ],
+        "pins_verified": 2,
+        "recipe": "direct",
+        "replays": [
+          {
+            "artifact": "3c86c53bd7c2107e39351e1b6bd6f8ab57b9b39f9fee132d2ddc942b9036cabc",
+            "build": "0475a58953923d9f0db048d399472889f8f9b3c519ff7af418f879b691e9a473",
+            "frames_checked": 3,
+            "run": "6f5217ab1f608663f9a8866f269d51b4bae319250e5adaa86f24ed9dd50773fa",
+            "source": "4faf50865cf96cc3fdbee7726a34ba5ba1a3fccfb99187826564b86e0022f034"
+          }
+        ],
+        "split": [
+          17,
+          23
+        ],
+        "tick40": "d1975ce621cbbe3f55ad083e471f81b23eb8cf21297477530fbb186ad7b187f6"
+      },
+      {
+        "cold_builds": 1,
+        "continuations": [
+          "reference-to-scalar",
+          "scalar-to-reference"
+        ],
+        "pins_verified": 2,
+        "recipe": "tables",
+        "replays": [
+          {
+            "artifact": "6688835a07595d267a99660459ec6987745b57924b462890314c889e71402d59",
+            "build": "7c4ba095a4c6f29fc8e7a6b3caf69a68142f87c3c2a9c8e08b9704c589252000",
+            "frames_checked": 3,
+            "run": "6f5217ab1f608663f9a8866f269d51b4bae319250e5adaa86f24ed9dd50773fa",
+            "source": "1f74802c2222f879f22f448632372bcf66045b6d27d18804787b24886d0a6b80"
+          }
+        ],
+        "split": [
+          17,
+          23
+        ],
+        "tick40": "d1975ce621cbbe3f55ad083e471f81b23eb8cf21297477530fbb186ad7b187f6"
+      }
+    ],
+    "suite": "E02",
+    "target": "scalar",
+    "transition_calls": 210,
+    "workers": 0
+  },
+  "threaded-E01-1": {
+    "backend_builds": 16,
+    "corpus": {
+      "batches": 8,
+      "cases_per_recipe": 2048,
+      "recipes": [
+        "direct",
+        "tables"
+      ],
+      "suite": "threaded-corpus",
+      "target": "threaded"
+    },
+    "suite": "E01",
+    "target": "threaded",
+    "traces": [
+      {
+        "build": "73ec43cf4ec8670d3bb9fa808552c5dd7292b8d5997128267799cb7d8ce19c36",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "direct",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "097ebe285ca89fa7cfa6ea3545ea7dfea6e16d313e0c1158d1aae96c10469c20",
+        "steps": 17
+      },
+      {
+        "build": "846cb08b5a9a8c8c78b437dab1e479076e5f4005d50c3c3e01537a8eca81127d",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "tables",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "b74d8b339c459efc7d622af5918b96419a96dda40edb44b3810c8590ed6da680",
+        "steps": 17
+      },
+      {
+        "build": "e7af3ef7f04ff6d9f464d4d914a21c32964e2fdc6da0ae59d12194aeaa73b489",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "direct",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "4919d808e337722fd081f0240de97a909caba8126c2fe19004b0bf5cbbfe9a36",
+        "steps": 128
+      },
+      {
+        "build": "b6285367ef7060826ff829683f47eed5b7de26ad762be8d0d74c3c4df68ec5d1",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "tables",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "685003195fb7420425409a8fb74c6d6a6eaa89f4b3c33e0355459356073c433b",
+        "steps": 128
+      },
+      {
+        "build": "58d8e283c142fc4dff89c5ba0d7915efd9e47a7f6efe52d94a94924cbe092946",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "direct",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "a95b5a1e3c1f178a824f660fdc224a589a8cb3b87dc1e930279a204a82ca9caa",
+        "steps": 41
+      },
+      {
+        "build": "7fe1aa2f21ca219a524daf3e336112ffa9b920e2d8960b1a5a5551385122ac0a",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "tables",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "1d31674a09d70aeffacd3dafa30a66ada422c507ae631a89ab81451673516db6",
+        "steps": 41
+      },
+      {
+        "build": "bd47f0fa44d09c0d661540dd8afc537c12a5d8e03573794234e23c5e7e0ccbb6",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "direct",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "a0666bb69cc18bc8003bf353f9a5803fa6974386920e681ea10a7d93d021dae7",
+        "steps": 4
+      },
+      {
+        "build": "4afc0fb75f06b650e6e703c6fb7fd47623e1cde52952b9b7c4baa8ddbc6ae744",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "tables",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "bb847b74f748c8ac7562308102610719de8544ef08b1467a05122bd7a95992c6",
+        "steps": 4
+      }
+    ],
+    "transition_calls": 190,
+    "workers": 1
+  },
+  "threaded-E01-2": {
+    "backend_builds": 0,
+    "corpus": {
+      "batches": 8,
+      "cases_per_recipe": 2048,
+      "recipes": [
+        "direct",
+        "tables"
+      ],
+      "suite": "threaded-corpus",
+      "target": "threaded"
+    },
+    "suite": "E01",
+    "target": "threaded",
+    "traces": [
+      {
+        "build": "73ec43cf4ec8670d3bb9fa808552c5dd7292b8d5997128267799cb7d8ce19c36",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "direct",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "097ebe285ca89fa7cfa6ea3545ea7dfea6e16d313e0c1158d1aae96c10469c20",
+        "steps": 17
+      },
+      {
+        "build": "846cb08b5a9a8c8c78b437dab1e479076e5f4005d50c3c3e01537a8eca81127d",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "tables",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "b74d8b339c459efc7d622af5918b96419a96dda40edb44b3810c8590ed6da680",
+        "steps": 17
+      },
+      {
+        "build": "e7af3ef7f04ff6d9f464d4d914a21c32964e2fdc6da0ae59d12194aeaa73b489",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "direct",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "4919d808e337722fd081f0240de97a909caba8126c2fe19004b0bf5cbbfe9a36",
+        "steps": 128
+      },
+      {
+        "build": "b6285367ef7060826ff829683f47eed5b7de26ad762be8d0d74c3c4df68ec5d1",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "tables",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "685003195fb7420425409a8fb74c6d6a6eaa89f4b3c33e0355459356073c433b",
+        "steps": 128
+      },
+      {
+        "build": "58d8e283c142fc4dff89c5ba0d7915efd9e47a7f6efe52d94a94924cbe092946",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "direct",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "a95b5a1e3c1f178a824f660fdc224a589a8cb3b87dc1e930279a204a82ca9caa",
+        "steps": 41
+      },
+      {
+        "build": "7fe1aa2f21ca219a524daf3e336112ffa9b920e2d8960b1a5a5551385122ac0a",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "tables",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "1d31674a09d70aeffacd3dafa30a66ada422c507ae631a89ab81451673516db6",
+        "steps": 41
+      },
+      {
+        "build": "bd47f0fa44d09c0d661540dd8afc537c12a5d8e03573794234e23c5e7e0ccbb6",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "direct",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "a0666bb69cc18bc8003bf353f9a5803fa6974386920e681ea10a7d93d021dae7",
+        "steps": 4
+      },
+      {
+        "build": "4afc0fb75f06b650e6e703c6fb7fd47623e1cde52952b9b7c4baa8ddbc6ae744",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "tables",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "bb847b74f748c8ac7562308102610719de8544ef08b1467a05122bd7a95992c6",
+        "steps": 4
+      }
+    ],
+    "transition_calls": 190,
+    "workers": 2
+  },
+  "threaded-E01-4": {
+    "backend_builds": 0,
+    "corpus": {
+      "batches": 8,
+      "cases_per_recipe": 2048,
+      "recipes": [
+        "direct",
+        "tables"
+      ],
+      "suite": "threaded-corpus",
+      "target": "threaded"
+    },
+    "suite": "E01",
+    "target": "threaded",
+    "traces": [
+      {
+        "build": "73ec43cf4ec8670d3bb9fa808552c5dd7292b8d5997128267799cb7d8ce19c36",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "direct",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "097ebe285ca89fa7cfa6ea3545ea7dfea6e16d313e0c1158d1aae96c10469c20",
+        "steps": 17
+      },
+      {
+        "build": "846cb08b5a9a8c8c78b437dab1e479076e5f4005d50c3c3e01537a8eca81127d",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "tables",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "b74d8b339c459efc7d622af5918b96419a96dda40edb44b3810c8590ed6da680",
+        "steps": 17
+      },
+      {
+        "build": "e7af3ef7f04ff6d9f464d4d914a21c32964e2fdc6da0ae59d12194aeaa73b489",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "direct",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "4919d808e337722fd081f0240de97a909caba8126c2fe19004b0bf5cbbfe9a36",
+        "steps": 128
+      },
+      {
+        "build": "b6285367ef7060826ff829683f47eed5b7de26ad762be8d0d74c3c4df68ec5d1",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "tables",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "685003195fb7420425409a8fb74c6d6a6eaa89f4b3c33e0355459356073c433b",
+        "steps": 128
+      },
+      {
+        "build": "58d8e283c142fc4dff89c5ba0d7915efd9e47a7f6efe52d94a94924cbe092946",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "direct",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "a95b5a1e3c1f178a824f660fdc224a589a8cb3b87dc1e930279a204a82ca9caa",
+        "steps": 41
+      },
+      {
+        "build": "7fe1aa2f21ca219a524daf3e336112ffa9b920e2d8960b1a5a5551385122ac0a",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "tables",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "1d31674a09d70aeffacd3dafa30a66ada422c507ae631a89ab81451673516db6",
+        "steps": 41
+      },
+      {
+        "build": "bd47f0fa44d09c0d661540dd8afc537c12a5d8e03573794234e23c5e7e0ccbb6",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "direct",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "a0666bb69cc18bc8003bf353f9a5803fa6974386920e681ea10a7d93d021dae7",
+        "steps": 4
+      },
+      {
+        "build": "4afc0fb75f06b650e6e703c6fb7fd47623e1cde52952b9b7c4baa8ddbc6ae744",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "tables",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "bb847b74f748c8ac7562308102610719de8544ef08b1467a05122bd7a95992c6",
+        "steps": 4
+      }
+    ],
+    "transition_calls": 190,
+    "workers": 4
+  },
+  "threaded-E01-8": {
+    "backend_builds": 0,
+    "corpus": {
+      "batches": 8,
+      "cases_per_recipe": 2048,
+      "recipes": [
+        "direct",
+        "tables"
+      ],
+      "suite": "threaded-corpus",
+      "target": "threaded"
+    },
+    "suite": "E01",
+    "target": "threaded",
+    "traces": [
+      {
+        "build": "73ec43cf4ec8670d3bb9fa808552c5dd7292b8d5997128267799cb7d8ce19c36",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "direct",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "097ebe285ca89fa7cfa6ea3545ea7dfea6e16d313e0c1158d1aae96c10469c20",
+        "steps": 17
+      },
+      {
+        "build": "846cb08b5a9a8c8c78b437dab1e479076e5f4005d50c3c3e01537a8eca81127d",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "tables",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "b74d8b339c459efc7d622af5918b96419a96dda40edb44b3810c8590ed6da680",
+        "steps": 17
+      },
+      {
+        "build": "e7af3ef7f04ff6d9f464d4d914a21c32964e2fdc6da0ae59d12194aeaa73b489",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "direct",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "4919d808e337722fd081f0240de97a909caba8126c2fe19004b0bf5cbbfe9a36",
+        "steps": 128
+      },
+      {
+        "build": "b6285367ef7060826ff829683f47eed5b7de26ad762be8d0d74c3c4df68ec5d1",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "tables",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "685003195fb7420425409a8fb74c6d6a6eaa89f4b3c33e0355459356073c433b",
+        "steps": 128
+      },
+      {
+        "build": "58d8e283c142fc4dff89c5ba0d7915efd9e47a7f6efe52d94a94924cbe092946",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "direct",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "a95b5a1e3c1f178a824f660fdc224a589a8cb3b87dc1e930279a204a82ca9caa",
+        "steps": 41
+      },
+      {
+        "build": "7fe1aa2f21ca219a524daf3e336112ffa9b920e2d8960b1a5a5551385122ac0a",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "tables",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "1d31674a09d70aeffacd3dafa30a66ada422c507ae631a89ab81451673516db6",
+        "steps": 41
+      },
+      {
+        "build": "bd47f0fa44d09c0d661540dd8afc537c12a5d8e03573794234e23c5e7e0ccbb6",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "direct",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "a0666bb69cc18bc8003bf353f9a5803fa6974386920e681ea10a7d93d021dae7",
+        "steps": 4
+      },
+      {
+        "build": "4afc0fb75f06b650e6e703c6fb7fd47623e1cde52952b9b7c4baa8ddbc6ae744",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "tables",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "bb847b74f748c8ac7562308102610719de8544ef08b1467a05122bd7a95992c6",
+        "steps": 4
+      }
+    ],
+    "transition_calls": 190,
+    "workers": 8
+  },
+  "threaded-E02-4": {
+    "backend_builds": 2,
+    "bundle": "b328d67cdff35777e1742627aa9e20f91c5ded8078ccf78e02b1ed202e0d8594",
+    "recipes": [
+      {
+        "cold_builds": 1,
+        "continuations": [
+          "reference-to-threaded",
+          "threaded-to-reference"
+        ],
+        "pins_verified": 2,
+        "recipe": "direct",
+        "replays": [
+          {
+            "artifact": "f69e6b56478ae66790d317d7745e0767fe7ddd700de55906babe65b61df37638",
+            "build": "d33c36bf8eb3a1630f45eced9e190e0535256c5313bf1ae666f52572adff2423",
+            "frames_checked": 3,
+            "run": "6f5217ab1f608663f9a8866f269d51b4bae319250e5adaa86f24ed9dd50773fa",
+            "source": "24f52b959ae41a0057703d0067069abe64610f36446dc406bd91abc19ea51b09"
+          }
+        ],
+        "split": [
+          17,
+          23
+        ],
+        "tick40": "d1975ce621cbbe3f55ad083e471f81b23eb8cf21297477530fbb186ad7b187f6"
+      },
+      {
+        "cold_builds": 1,
+        "continuations": [
+          "reference-to-threaded",
+          "threaded-to-reference"
+        ],
+        "pins_verified": 2,
+        "recipe": "tables",
+        "replays": [
+          {
+            "artifact": "3e0b9e74a514d33f3950d0835818c47bf47544fcb65022bf32a3ab774ed9c0c7",
+            "build": "170c8145bbc7dcce87b4629eea90e8f40251e0ae0b83505ce75a5237da877c6f",
+            "frames_checked": 3,
+            "run": "6f5217ab1f608663f9a8866f269d51b4bae319250e5adaa86f24ed9dd50773fa",
+            "source": "a5c63d8590b7ea5ca7c1baf2c9f71b4f63b00729cee8fec2f862077256aee077"
+          }
+        ],
+        "split": [
+          17,
+          23
+        ],
+        "tick40": "d1975ce621cbbe3f55ad083e471f81b23eb8cf21297477530fbb186ad7b187f6"
+      }
+    ],
+    "suite": "E02",
+    "target": "threaded",
+    "transition_calls": 210,
+    "workers": 4
+  },
+  "metal-E01": {
+    "backend_builds": 16,
+    "corpus": {
+      "batches": 8,
+      "cases_per_recipe": 2048,
+      "recipes": [
+        "direct",
+        "tables"
+      ],
+      "suite": "metal-corpus",
+      "target": "metal"
+    },
+    "suite": "E01",
+    "target": "metal",
+    "traces": [
+      {
+        "build": "0ea7d63f3fb18eed058c0383ac5d05d6ec28a298ccc67dca70585cbba39093e8",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "direct",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "df4ac4fe740cbf8cf4d375e5a80f966d3e89f8200980e5e1d1af92e35d6dd0b5",
+        "steps": 17
+      },
+      {
+        "build": "c76613c49e4ffc6648fdcd3546f1ea6f317f4977f686d4372bf8c7954e321f94",
+        "final": "bf2e88c3fd43dc411a03de868e197ba03018cb1a34124ce69c60b4b4e76af95b",
+        "recipe": "tables",
+        "shape": [
+          7,
+          5
+        ],
+        "source": "03beccb1ab4cd68f65d5331ccf68e11d62a991df2531a53ff9a4a98313a4d9cf",
+        "steps": 17
+      },
+      {
+        "build": "5b498cbdfdc52db8e3ba08dbe243b8534e46d7a5579d2ba3d4155c0c3eb8a358",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "direct",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "7f2937e90f26882f88a141ebde3f5ff807e5cbd65a736a3e2de0d70403ac617f",
+        "steps": 128
+      },
+      {
+        "build": "990cd5d1d7ee0239129307fa5edf6b16a5c6051ed0beb024ac0e2d56042ce3b0",
+        "final": "0d1dfcb2f3932d2ea5d51c0939268f96c4919c6ee74e861a40623c07067fe0b3",
+        "recipe": "tables",
+        "shape": [
+          31,
+          33
+        ],
+        "source": "57325b5b8837f071fc44ac6e6d0d1cdf95bc4fd7f8f5608472fe9e497c33076b",
+        "steps": 128
+      },
+      {
+        "build": "120ad41845e2ecb6160ba48c6cbee5e74f017018fdaf440ce9c05ff0ccbac622",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "direct",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "470026dfbffb3aebe750307c47cadd4ce4be608a79a0a4151d6621f71dcc721e",
+        "steps": 41
+      },
+      {
+        "build": "87a65b54819c0b05abaf255269d56329b304c66b4e65fef053a02260af1d7023",
+        "final": "2570836c007d1880101c7312921ed48887ac9d8bb0cf8c781d1862164f09a255",
+        "recipe": "tables",
+        "shape": [
+          127,
+          65
+        ],
+        "source": "9e01e6d17622508e9ee649d2572d1ef1eb661640e3356b62d6aec80fa5ec0af7",
+        "steps": 41
+      },
+      {
+        "build": "75d59b1b36223a1299200690826821cd6a660d2fcdda0210f13190112632c978",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "direct",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "70c701040fe46a7c914be9e20c30a799866c8093c97ab9f58b84c50f5702e13e",
+        "steps": 4
+      },
+      {
+        "build": "2c2d46af4424bb45548c3a534b7edc7992a2b9a7d31bc9eaa047b0a525f3d95f",
+        "final": "984a539116bd6b486bd2351b27ce44947b5f05fbd3267f82c15a47483f5b69f9",
+        "recipe": "tables",
+        "shape": [
+          5,
+          3
+        ],
+        "source": "2165682388283c82286d5db5691bcd57febf67a2277eaa623b97e8d68d61db26",
+        "steps": 4
+      }
+    ],
+    "transition_calls": 190,
+    "workers": 0
+  },
+  "metal-E02": {
+    "backend_builds": 2,
+    "bundle": "b328d67cdff35777e1742627aa9e20f91c5ded8078ccf78e02b1ed202e0d8594",
+    "recipes": [
+      {
+        "cold_builds": 1,
+        "continuations": [
+          "reference-to-metal",
+          "metal-to-reference"
+        ],
+        "pins_verified": 2,
+        "recipe": "direct",
+        "replays": [
+          {
+            "artifact": "6e3a23eb71ecc691c2e5f0cbf2269421a4a1dff5899d0ac9bbb9fce703f3d558",
+            "build": "aec875b8d399d2ae456eacddea774d986e2256beb72b87553501f63d4560ff19",
+            "frames_checked": 3,
+            "run": "6f5217ab1f608663f9a8866f269d51b4bae319250e5adaa86f24ed9dd50773fa",
+            "source": "ec126725d49c71ad6a10e68d41ca510df42ed16dc4e7e9f9e247406695347de8"
+          }
+        ],
+        "split": [
+          17,
+          23
+        ],
+        "tick40": "d1975ce621cbbe3f55ad083e471f81b23eb8cf21297477530fbb186ad7b187f6"
+      },
+      {
+        "cold_builds": 1,
+        "continuations": [
+          "reference-to-metal",
+          "metal-to-reference"
+        ],
+        "pins_verified": 2,
+        "recipe": "tables",
+        "replays": [
+          {
+            "artifact": "c8e5796d00a4658a1e4c686cb6f7c7d30db8cace68b2ebb6087e48f23e20c5bb",
+            "build": "b4ed763f3661f946636dbc9273c5617558fcc49a2f4afa937522111f7a183cec",
+            "frames_checked": 3,
+            "run": "6f5217ab1f608663f9a8866f269d51b4bae319250e5adaa86f24ed9dd50773fa",
+            "source": "aa38343857a3d1ed9e4690af2ac2ba227daf22ecdab8f00847dcfeaa1cb7f470"
+          }
+        ],
+        "split": [
+          17,
+          23
+        ],
+        "tick40": "d1975ce621cbbe3f55ad083e471f81b23eb8cf21297477530fbb186ad7b187f6"
+      }
+    ],
+    "suite": "E02",
+    "target": "metal",
+    "transition_calls": 210,
+    "workers": 0
+  },
+  "pairs": {
+    "reference-to-scalar": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "reference-to-threaded": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "reference-to-metal": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "scalar-to-reference": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "scalar-to-threaded": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "scalar-to-metal": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "threaded-to-reference": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "threaded-to-scalar": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "threaded-to-metal": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "metal-to-reference": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "metal-to-scalar": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261",
+    "metal-to-threaded": "e0a2c2b0e12e303b15119745457e47f8f923c763f0b8f65dcc958a00eb552261"
+  }
+}

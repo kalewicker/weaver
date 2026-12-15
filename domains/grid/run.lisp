@@ -5,16 +5,17 @@
     (dotimes (i steps frames)
       (setf (aref frames (1+ i)) (advance w (aref frames i))))))
 
-(defun run-grid (rev doc name target recipe &optional (start 0) parent)
-  (ensure-that (any-of target "reference" "scalar") "UNAVAILABLE_TARGET" "~a" target)
+(defun run-grid (rev doc name target recipe &optional (start 0) parent (workers 4))
+  (ensure-that (any-of target "reference" "scalar" "threaded" "metal") "UNAVAILABLE_TARGET" "~a" target)
   (ensure-that (not (field (field *refs* "runs") (name-ok name))) "NAME_EXISTS" "~a" name)
   (let* ((w (load-revision rev)) (req (check-request w doc))
          (steps (request-steps req)) (input (request-initial req))
          (initial (digest "blobs" input)) (dynamics (closure-key w "step"))
          (trajectory (digest "trajectory/1" (vector dynamics initial #() steps)))
          (reference (reference-trace w input steps)) (results (obj)))
-    (multiple-value-bind (trace build micros)
-        (if (equal target "scalar") (scalar-trace w recipe input start steps) (values reference nil nil))
+    (multiple-value-bind (trace build micros timings)
+        (if (equal target "reference") reference
+            (worker-trace w recipe input start steps target workers))
       (when build (compare-trace w reference trace start build))
       (let* ((retained (map 'vector (lambda (tick) (aref trace tick)) (request-ticks req)))
              (frames (map 'vector (lambda (tick b) (obj "tick" (+ start tick) "blob" (store "blobs" b)))
@@ -28,7 +29,8 @@
         (loop for q across (request-queries req) do (setf (gethash q results) (series w retained q)))
         (when parent (setf (gethash "parent_run" record) parent))
         (when build
-          (setf (gethash "build" record) build (gethash "worker_micros" record) micros
+          (when (equal target "threaded") (setf (gethash "workers" record) workers))
+          (setf (gethash "worker_ns" record) timings (gethash "build" record) build (gethash "worker_micros" record) micros
                 (gethash "reference_frames_checked" record) (length trace)))
         (let ((id (store "runs" record)))
           (bind-name "runs" name id)
@@ -42,7 +44,7 @@
        "input" (obj "encoding" "live-xy/1" "cells"
                     (coerce (loop for v across b for i from 0 when (= v 1) collect (coordinate w i)) 'vector))))
 
-(defun resume-grid (name tick steps target recipe out revision)
+(defun resume-grid (name tick steps target recipe out revision &optional (workers 4))
   (let* ((id (lookup "runs" name)) (run (fetch "runs" id))
          (rev (if revision (resolve revision) (field run "revision")))
          (w (load-revision rev))
@@ -54,4 +56,4 @@
     (let ((b (fetch "blobs" (field ref "blob") tick)))
       (ensure-that (and (= (length b) (length (grid w))) (every (lambda (x) (< x 2)) b))
                    "CORRUPT_BLOB" "Invalid snapshot")
-      (run-grid rev (frame-request w b steps) out target recipe tick id))))
+      (run-grid rev (frame-request w b steps) out target recipe tick id workers))))
